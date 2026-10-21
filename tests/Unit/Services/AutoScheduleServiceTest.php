@@ -160,6 +160,69 @@ class AutoScheduleServiceTest extends TestCase
         );
     }
 
+    public function test_run_hanya_memproses_tingkat_yang_dipilih(): void
+    {
+        $sem1 = $this->course(['semester_number' => 1]);
+        $sem3 = $this->course(['semester_number' => 3]);
+        $this->course(['semester_number' => 5]);
+
+        $run = $this->service->run($this->semester, false, $this->user->id, [3]);
+
+        $this->assertSame(1, $run->total_courses);
+        $this->assertSame([3], $run->summary['selected_numbers']);
+        $this->assertSame(
+            [$sem3->id],
+            $run->items->pluck('course_id')->all()
+        );
+        $this->assertNotContains($sem1->id, $run->items->pluck('course_id')->all());
+    }
+
+    public function test_run_beberapa_tingkat_dipilih_sekaligus(): void
+    {
+        $this->course(['semester_number' => 1]);
+        $this->course(['semester_number' => 3]);
+        $this->course(['semester_number' => 5]);
+
+        $run = $this->service->run($this->semester, false, $this->user->id, [1, 5]);
+
+        $this->assertSame(2, $run->total_courses);
+        $this->assertSame([1, 5], $run->summary['selected_numbers']);
+    }
+
+    public function test_run_tingkat_di_luar_paritas_diabaikan(): void
+    {
+        $this->course(['semester_number' => 1]);
+        $this->course(['semester_number' => 3]);
+
+        $run = $this->service->run($this->semester, false, $this->user->id, [1, 2, 4]);
+
+        $this->assertSame([1], $run->summary['selected_numbers']);
+        $this->assertSame(1, $run->total_courses);
+    }
+
+    public function test_run_semua_pilihan_di_luar_paritas_jatuh_ke_semua_paritas(): void
+    {
+        $this->course(['semester_number' => 1]);
+        $this->course(['semester_number' => 3]);
+
+        $run = $this->service->run($this->semester, false, $this->user->id, [2, 4]);
+
+        $this->assertSame([1, 3, 5, 7], $run->summary['selected_numbers']);
+        $this->assertSame(2, $run->total_courses);
+    }
+
+    public function test_readiness_menghormati_tingkat_yang_dipilih(): void
+    {
+        $this->course(['semester_number' => 1]);
+        $this->course(['semester_number' => 3]);
+        $this->course(['semester_number' => 5]);
+
+        $readiness = $this->service->getReadiness($this->semester, [3]);
+
+        $this->assertSame([3], $readiness['selected_numbers']);
+        $this->assertSame(1, $readiness['course_total']);
+    }
+
     public function test_run_mode_tanpa_penggantian_melewatkan_mk_yang_sudah_berjadwal(): void
     {
         $course = $this->course();
@@ -175,8 +238,7 @@ class AutoScheduleServiceTest extends TestCase
         $run = $this->service->run($this->semester, false, $this->user->id);
 
         $this->assertSame(0, $run->scheduled_count);
-        $this->assertSame(1, $run->total_courses);
-        $this->assertSame(
+        $this->assertSame(1, $run->total_courses);        $this->assertSame(
             'Sudah memiliki jadwal pada semester ini (mode terkunci).',
             $run->summary['skipped'][0]['reason']
         );

@@ -43,22 +43,49 @@
 
             {{-- Pilih semester --}}
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
-                <form method="GET" action="{{ route('auto-schedule.index') }}" class="flex flex-col md:flex-row md:items-end gap-4">
-                    <div class="flex-1">
-                        <label for="semester_id" class="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Semester</label>
-                        <select id="semester_id" name="semester_id"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
-                            @foreach($semesters as $option)
-                                <option value="{{ $option->id }}" @selected($semester && $semester->id === $option->id)>
-                                    {{ $option->name }} — {{ $option->academicYear->name ?? '-' }} @if($option->is_active)(Aktif)@endif
-                                </option>
-                            @endforeach
-                        </select>
+                @php
+                    $parityNumbers = $semester ? range((int) $semester->number % 2 === 1 ? 1 : 2, 8, 2) : [];
+                    $chosenNumbers = !empty($selectedNumbers) ? $selectedNumbers : $parityNumbers;
+                @endphp
+                <form method="GET" action="{{ route('auto-schedule.index') }}" class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-end gap-4">
+                        <div class="flex-1">
+                            <label for="semester_id" class="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Semester</label>
+                            <select id="semester_id" name="semester_id"
+                                    onchange="this.form.submit()"
+                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                                @foreach($semesters as $option)
+                                    <option value="{{ $option->id }}" @selected($semester && $semester->id === $option->id)>
+                                        {{ $option->name }} — {{ $option->academicYear->name ?? '-' }} @if($option->is_active)(Aktif)@endif
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button type="submit"
+                                class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                            Tampilkan Kesiapan
+                        </button>
                     </div>
-                    <button type="submit"
-                            class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
-                        Tampilkan Kesiapan
-                    </button>
+
+                    @if(!empty($parityNumbers))
+                        <div>
+                            <span class="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Tingkat MK yang disusun</span>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($parityNumbers as $number)
+                                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 cursor-pointer text-sm text-gray-700">
+                                        <input type="checkbox" name="semester_numbers[]" value="{{ $number }}"
+                                               @checked(in_array($number, $chosenNumbers, true))
+                                               class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                        Semester {{ $number }}
+                                    </label>
+                                @endforeach
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">
+                                Pilih satu atau beberapa tingkat. Biarkan semuanya tercentang untuk menyusun seluruh tingkat
+                                ({{ implode(', ', $parityNumbers) }}) pada semester ini.
+                            </p>
+                        </div>
+                    @endif
                 </form>
             </div>
 
@@ -128,6 +155,15 @@
                           onsubmit="return confirm('Jalankan penyusunan otomatis untuk semester ini? Hasil hanya berupa preview.')">
                         @csrf
                         <input type="hidden" name="semester_id" value="{{ $semester->id }}">
+                        @foreach($chosenNumbers as $number)
+                            <input type="hidden" name="semester_numbers[]" value="{{ $number }}">
+                        @endforeach
+
+                        <p class="text-xs text-gray-500">
+                            Tingkat yang akan disusun:
+                            <strong>{{ implode(', ', array_map(fn ($n) => "Semester {$n}", $chosenNumbers)) }}</strong>.
+                            Ubah pilihan pada bagian "Tingkat MK yang disusun" di atas bila perlu.
+                        </p>
 
                         <label class="flex items-start gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50 cursor-pointer">
                             <input type="checkbox" name="replace_existing" value="1"

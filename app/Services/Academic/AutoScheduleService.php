@@ -47,9 +47,10 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         protected GreedySchedulingService $greedyService,
     ) {}
 
-    public function getReadiness(Semester $semester): array
+    public function getReadiness(Semester $semester, array $semesterNumbers = []): array
     {
-        $courses = $this->targetCourses($semester);
+        $numbers = $this->resolveSemesterNumbers($semester, $semesterNumbers);
+        $courses = $this->targetCourses($semester, $numbers);
         $existing = Schedule::where('semester_id', $semester->id)->get();
         $byCourse = $existing->groupBy('course_id');
 
@@ -58,6 +59,7 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         return [
             'semester' => $semester,
             'parity_numbers' => $this->parityNumbers($semester),
+            'selected_numbers' => $numbers,
             'course_total' => $courses->count(),
             'course_with_schedule' => $courses->filter(fn (Course $c) => $byCourse->has($c->id))->count(),
             'course_without_schedule' => $courses->filter(fn (Course $c) => !$byCourse->has($c->id))->count(),
@@ -68,11 +70,12 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         ];
     }
 
-    public function run(Semester $semester, bool $replaceExisting, int $userId): AutoScheduleRun
+    public function run(Semester $semester, bool $replaceExisting, int $userId, array $semesterNumbers = []): AutoScheduleRun
     {
         $startedAt = microtime(true);
 
-        $courses = $this->targetCourses($semester);
+        $numbers = $this->resolveSemesterNumbers($semester, $semesterNumbers);
+        $courses = $this->targetCourses($semester, $numbers);
         $targetIds = $courses->pluck('id')->all();
         $rooms = $this->eligibleRooms();
 
@@ -254,6 +257,7 @@ class AutoScheduleService implements AutoScheduleServiceInterface
 
         $summary = [
             'parity_numbers' => $this->parityNumbers($semester),
+            'selected_numbers' => $numbers,
             'hours' => ['start' => '07:00', 'end' => '18:00'],
             'minutes_per_sks' => self::MENIT_PER_SKS,
             'replaced_schedule_ids' => array_values($replacedIds),
@@ -503,13 +507,37 @@ class AutoScheduleService implements AutoScheduleServiceInterface
     /**
      * @return Collection<int, Course>
      */
-    private function targetCourses(Semester $semester): Collection
+    /**
+     * @param  array<int, int>  $numbers
+     */
+    private function targetCourses(Semester $semester, array $numbers): Collection
     {
         return Course::where('status', 'Aktif')
-            ->whereIn('semester_number', $this->parityNumbers($semester))
+            ->whereIn('semester_number', $numbers)
             ->with('studyProgram')
             ->orderBy('code')
             ->get();
+    }
+
+    /**
+     * Tentukan tingkat MK yang diproses. Bila admin memilih tingkat tertentu,
+     * hanya tingkat itu yang dipakai; bila kosong, seluruh tingkat sesuai paritas.
+     *
+     * @param  array<int, int|string>  $semesterNumbers
+     * @return array<int, int>
+     */
+    private function resolveSemesterNumbers(Semester $semester, array $semesterNumbers): array
+    {
+        $parity = $this->parityNumbers($semester);
+        $selected = collect($semesterNumbers)
+            ->map(fn ($value) => (int) $value)
+            ->filter(fn (int $value) => in_array($value, $parity, true))
+            ->unique()
+            ->sort()
+            ->values()
+            ->all();
+
+        return $selected === [] ? $parity : $selected;
     }
 
     /**

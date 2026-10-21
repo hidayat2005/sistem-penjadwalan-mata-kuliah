@@ -161,6 +161,49 @@ class AutoScheduleTest extends TestCase
             ->assertSee('Saran:');
     }
 
+    public function test_run_hanya_menyusun_tingkat_yang_dipilih(): void
+    {
+        $sem3 = Course::factory()->create([
+            'study_program_id' => $this->studyProgram->id,
+            'semester_number' => 3,
+            'credit' => 3,
+            'status' => 'Aktif',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->post(route('auto-schedule.run'), [
+                'semester_id' => $this->semester->id,
+                'semester_numbers' => [3],
+            ])
+            ->assertSessionHas('success');
+
+        $run = AutoScheduleRun::latest('id')->firstOrFail();
+
+        $this->assertSame([3], $run->summary['selected_numbers']);
+        $this->assertSame(1, $run->total_courses);
+        $this->assertSame([$sem3->id], $run->items->pluck('course_id')->all());
+    }
+
+    public function test_run_tingkat_di_luar_paritas_ditolak_validasi(): void
+    {
+        $this->actingAs($this->admin)
+            ->post(route('auto-schedule.run'), [
+                'semester_id' => $this->semester->id,
+                'semester_numbers' => [9],
+            ])
+            ->assertSessionHasErrors('semester_numbers.0');
+    }
+
+    public function test_index_menampilkan_pilihan_tingkat_mk(): void
+    {
+        $this->actingAs($this->admin)
+            ->get(route('auto-schedule.index'))
+            ->assertOk()
+            ->assertSee('Tingkat MK yang disusun')
+            ->assertSee('Semester 1')
+            ->assertSee('Semester 3');
+    }
+
     public function test_show_run_tidak_dikenal_mengembalikan_404(): void
     {
         $this->actingAs($this->admin)

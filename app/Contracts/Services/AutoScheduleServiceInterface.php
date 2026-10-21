@@ -11,13 +11,17 @@ interface AutoScheduleServiceInterface
 {
     /**
      * Ringkasan kesiapan data sebelum penyusunan dijalankan.
+     *
+     * @param  array<int, int>  $semesterNumbers  Tingkat MK yang dipilih (kosong = semua sesuai paritas).
      */
-    public function getReadiness(Semester $semester): array;
+    public function getReadiness(Semester $semester, array $semesterNumbers = []): array;
 
     /**
      * Jalankan algoritma Greedy untuk satu semester dan simpan hasil sebagai preview.
+     *
+     * @param  array<int, int>  $semesterNumbers  Tingkat MK yang dipilih (kosong = semua sesuai paritas).
      */
-    public function run(Semester $semester, bool $replaceExisting, int $userId): AutoScheduleRun;
+    public function run(Semester $semester, bool $replaceExisting, int $userId, array $semesterNumbers = []): AutoScheduleRun;
 
     /**
      * Setujui preview dan simpan hasil sebagai jadwal resmi.

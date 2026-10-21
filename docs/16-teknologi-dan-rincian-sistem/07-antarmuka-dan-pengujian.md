@@ -180,7 +180,7 @@ Digunakan pada dashboard untuk visualisasi:
 | Feature tests | `tests/Feature/` — menguji endpoint HTTP + interaksi DB |
 | Unit tests | `tests/Unit/` |
 
-### 7.2 Test yang Sudah Diimplementasikan (21 file, 102 test, 460 assertions)
+### 7.2 Test yang Sudah Diimplementasikan (21 file, 110 test, 482 assertions)
 
 | File | Cakupan |
 |---|---|

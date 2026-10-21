@@ -158,6 +158,8 @@
   - Test: `AutoScheduleServiceTest` +3 (unit ekspor), `AutoScheduleTest` +3 (403 dosen, CSV + baris dilewati, 404) → **`php artisan test` 101 test / 455 assertions, semua lulus**.
 - [x] **Pesan kegagalan lebih ramah** — setiap MK gagal menyimpan alasan dua baris (masalah + saran tindakan) pada `alasan_gagal`; halaman tinjauan menampilkan saran dengan label "Saran:", CSV memakai pemisah ` | Saran: `. Pesan teknis ("slot bebas konflik", "hard constraint") diganti bahasa sehari-hari.
   - Test: `AutoScheduleTest` +1 (tampilan alasan gagal + saran) → **`php artisan test` 102 test / 460 assertions, semua lulus**.
+- [x] **Pilihan tingkat MK (semester 1–8)** — halaman index menampilkan kotak centang "Tingkat MK yang disusun" sesuai paritas periode terpilih (Ganjil 1/3/5/7, Genap 2/4/6/8); admin dapat mempersempit ke satu/beberapa tingkat. `RunAutoScheduleRequest` memvalidasi `semester_numbers[]` (1–8); `run()`/`getReadiness()` menerima parameter opsional; angka di luar paritas diabaikan, fallback ke seluruh paritas. Pemilihan disimpan di `summary['selected_numbers']`.
+  - Test: `AutoScheduleServiceTest` +5 (tingkat satu/beberapa/di luar paritas/fallback + readiness), `AutoScheduleTest` +3 (run hanya tingkat terpilih, validasi tingkat 9, pilihan tingkat tampil) → **`php artisan test` 110 test / 482 assertions, semua lulus**.
 
 ### Tahap 4 — Paket temuan rendah (SELESAI 21 Okt 2026)
 

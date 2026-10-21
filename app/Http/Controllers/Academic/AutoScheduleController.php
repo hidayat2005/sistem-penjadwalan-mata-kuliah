@@ -34,10 +34,13 @@ class AutoScheduleController extends Controller
             ?? $semesters->firstWhere('is_active', true)
             ?? $semesters->first();
 
+        $selectedNumbers = array_map('intval', (array) $request->query('semester_numbers', []));
+
         return view('academic.auto-schedule.index', [
             'semesters' => $semesters,
             'semester' => $semester,
-            'readiness' => $semester ? $this->autoScheduleService->getReadiness($semester) : null,
+            'selectedNumbers' => $selectedNumbers,
+            'readiness' => $semester ? $this->autoScheduleService->getReadiness($semester, $selectedNumbers) : null,
             'runs' => $this->autoScheduleRepository->latestRuns(8),
         ]);
     }
@@ -45,11 +48,13 @@ class AutoScheduleController extends Controller
     public function run(RunAutoScheduleRequest $request): RedirectResponse
     {
         $semester = Semester::findOrFail((int) $request->validated('semester_id'));
+        $numbers = array_map('intval', (array) $request->validated('semester_numbers', []));
 
         $run = $this->autoScheduleService->run(
             $semester,
             $request->boolean('replace_existing'),
             (int) Auth::id(),
+            $numbers,
         );
 
         return redirect()

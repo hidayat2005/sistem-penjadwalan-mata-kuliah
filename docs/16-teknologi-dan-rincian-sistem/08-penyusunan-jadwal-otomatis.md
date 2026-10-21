@@ -13,7 +13,7 @@ tetap berfungsi seperti sebelumnya.
 | Aspek | Keputusan |
 |---|---|
 | Pemicu | Admin memilih semester lalu menekan **Jalankan Greedy**; hasil berupa preview, belum menyentuh `schedules` |
-| Target MK | MK `Aktif` dengan `semester_number` berparitas sama dengan semester terpilih: Ganjil → 1, 3, 5, 7; Genap → 2, 4, 6, 8 |
+| Target MK | MK `Aktif` dengan `semester_number` berparitas sama dengan semester terpilih: Ganjil → 1, 3, 5, 7; Genap → 2, 4, 6, 8. Admin dapat **mempersempit** ke satu/beberapa tingkat melalui pilihan "Tingkat MK yang disusun"; pilihan di luar paritas diabaikan, dan bila tidak ada yang valid sistem kembali ke seluruh paritas |
 | Durasi | 1 SKS = 50 menit, satu blok tunggal; `credit` di-cap 6 SKS (maks 300 menit) |
 | Jam operasional | 07:00–18:00, slot dari `GreedySchedulingService::generateTimeSlots()` |
 | Hard constraint | Ruangan, dosen, dan **kelompok mahasiswa (prodi + semester MK)** tidak boleh tumpang tindih; kapasitas ruang ≥ estimasi mahasiswa; durasi sesuai SKS |
@@ -154,16 +154,28 @@ sebagai dua paragraf (baris saran diberi label "Saran:"). Pada ekspor CSV, pemis
 | Durasi terlalu panjang | "Durasi kuliah N menit tidak muat dalam jam operasional 07:00–18:00." | Kurangi SKS MK |
 | Semua slot terpakai | "Semua waktu dan ruangan yang mungkin sudah terpakai (…)." | Jalankan ulang dengan "Ganti jadwal Draft" / longgarkan jadwal |
 
+### Pilihan tingkat MK (semester 1–8)
+
+Halaman index menampilkan kotak centang **"Tingkat MK yang disusun"** yang isinya menyesuaikan
+paritas periode terpilih: Ganjil → 1, 3, 5, 7; Genap → 2, 4, 6, 8. Admin dapat mencentang satu
+tingkat (mis. hanya semester 3) atau beberapa sekaligus.
+
+- Parameter `semester_numbers[]` dikirim via GET (readiness) dan POST (`run`), divalidasi `integer`
+  antara 1–8 (`RunAutoScheduleRequest`).
+- Service menerima parameter opsional `array $semesterNumbers` pada `run()` dan `getReadiness()`.
+  Angka di luar paritas periode **diabaikan**; bila tidak ada yang valid, sistem kembali ke seluruh
+  paritas (perilaku lama). Tingkat terpilih disimpan pada `summary['selected_numbers']`.
+
 ---
 
 ## 6. Pengujian
 
 | Berkas | Isi | Skenario utama |
 |---|---|---|
-| `tests/Unit/Services/AutoScheduleServiceTest.php` | 15 test | readiness, preview tanpa mengubah jadwal, seleksi paritas, mode tanpa ganti/ganti terkunci, MK tanpa dosen, kapasitas tak mencukupi, invarian no-bentrok (ruang/dosen/kort), approve Final + histori, approve ganda, approve saat Draft hilang, discard, ekspor CSV (header + baris terjadwal + baris dilewati + run tak dikenal) |
-| `tests/Feature/Academic/AutoScheduleTest.php` | 16 test | 403 tanpa role admin & untuk dosen (termasuk ekspor), halaman index, validasi `semester_id`, run → show, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve, unduh CSV, CSV baris dilewati, ekspor 404, tampilan alasan gagal + saran |
+| `tests/Unit/Services/AutoScheduleServiceTest.php` | 20 test | readiness (+hormati tingkat terpilih), preview tanpa mengubah jadwal, seleksi paritas, seleksi tingkat (satu/beberapa/di luar paritas/fallback), mode tanpa ganti/ganti terkunci, MK tanpa dosen, kapasitas tak mencukupi, invarian no-bentrok (ruang/dosen/kort), approve Final + histori, approve ganda, approve saat Draft hilang, discard, ekspor CSV (header + baris terjadwal + baris dilewati + run tak dikenal) |
+| `tests/Feature/Academic/AutoScheduleTest.php` | 19 test | 403 tanpa role admin & untuk dosen (termasuk ekspor), halaman index (+pilihan tingkat), validasi `semester_id`, validasi tingkat di luar 1–8, run → show, run hanya tingkat terpilih, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve, unduh CSV, CSV baris dilewati, ekspor 404, tampilan alasan gagal + saran |
 
-`php artisan test` → **102 test, 102 lulus, 460 assertions** (68 test lama tetap hijau: penjadwalan
+`php artisan test` → **110 test, 110 lulus, 482 assertions** (68 test lama tetap hijau: penjadwalan
 manual, deteksi konflik, rekomendasi Top-3, otorisasi, publikasi tidak berubah).
 
 ### Uji asap pada data nyata (MySQL `smart_academic`, dijalankan dalam transaksi lalu di-rollback)
