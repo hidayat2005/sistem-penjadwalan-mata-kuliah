@@ -202,11 +202,19 @@
                     </div>
                     <div class="divide-y divide-gray-50">
                         @foreach($failed as $item)
+                            @php
+                                [$problem, $advice] = array_pad(explode("\n", (string) $item->alasan_gagal, 2), 2, null);
+                            @endphp
                             <div class="px-6 py-4">
                                 <div class="font-medium text-gray-800">
                                     {{ $item->course->code ?? '-' }} — {{ $item->course->name ?? '-' }}
                                 </div>
-                                <p class="text-sm text-red-600 mt-1">{{ $item->alasan_gagal }}</p>
+                                <p class="text-sm text-red-600 mt-1">{{ $problem }}</p>
+                                @if($advice)
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        <span class="font-medium">Saran:</span> {{ $advice }}
+                                    </p>
+                                @endif
                             </div>
                         @endforeach
                     </div>

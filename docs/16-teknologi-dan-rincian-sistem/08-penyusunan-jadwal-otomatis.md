@@ -140,6 +140,20 @@ Baris berisi seluruh item preview; item yang dilewati ditulis dengan status `Dil
 Controller mengembalikan `text/csv; charset=UTF-8` dengan `Content-Disposition: attachment`
 (`penyusunan-jadwal-{run}.csv`) dan `404` bila run tidak dikenal.
 
+### Pesan kegagalan yang mudah dipahami
+
+Setiap MK yang gagal dijadwalkan menyimpan alasan dua baris pada `alasan_gagal`: baris pertama
+**masalah** (bahasa sehari-hari), baris kedua **saran tindakan**. Halaman tinjauan menampilkannya
+sebagai dua paragraf (baris saran diberi label "Saran:"). Pada ekspor CSV, pemisah baris diganti
+` | Saran: ` agar tetap satu baris.
+
+| Kondisi | Masalah | Saran |
+|---|---|---|
+| Dosen tidak ditemukan | "Mata kuliah ini belum punya dosen pengampu." | Tambahkan dosen aktif se-prodi / isi riwayat mengampu |
+| Ruangan tak cukup | "Tidak ada ruangan yang cukup menampung sekitar N mahasiswa." | Tambah ruangan lebih besar / pecah kelas |
+| Durasi terlalu panjang | "Durasi kuliah N menit tidak muat dalam jam operasional 07:00–18:00." | Kurangi SKS MK |
+| Semua slot terpakai | "Semua waktu dan ruangan yang mungkin sudah terpakai (…)." | Jalankan ulang dengan "Ganti jadwal Draft" / longgarkan jadwal |
+
 ---
 
 ## 6. Pengujian
@@ -147,9 +161,9 @@ Controller mengembalikan `text/csv; charset=UTF-8` dengan `Content-Disposition: 
 | Berkas | Isi | Skenario utama |
 |---|---|---|
 | `tests/Unit/Services/AutoScheduleServiceTest.php` | 15 test | readiness, preview tanpa mengubah jadwal, seleksi paritas, mode tanpa ganti/ganti terkunci, MK tanpa dosen, kapasitas tak mencukupi, invarian no-bentrok (ruang/dosen/kort), approve Final + histori, approve ganda, approve saat Draft hilang, discard, ekspor CSV (header + baris terjadwal + baris dilewati + run tak dikenal) |
-| `tests/Feature/Academic/AutoScheduleTest.php` | 15 test | 403 tanpa role admin & untuk dosen (termasuk ekspor), halaman index, validasi `semester_id`, run → show, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve, unduh CSV, CSV baris dilewati, ekspor 404 |
+| `tests/Feature/Academic/AutoScheduleTest.php` | 16 test | 403 tanpa role admin & untuk dosen (termasuk ekspor), halaman index, validasi `semester_id`, run → show, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve, unduh CSV, CSV baris dilewati, ekspor 404, tampilan alasan gagal + saran |
 
-`php artisan test` → **101 test, 101 lulus, 455 assertions** (68 test lama tetap hijau: penjadwalan
+`php artisan test` → **102 test, 102 lulus, 460 assertions** (68 test lama tetap hijau: penjadwalan
 manual, deteksi konflik, rekomendasi Top-3, otorisasi, publikasi tidak berubah).
 
 ### Uji asap pada data nyata (MySQL `smart_academic`, dijalankan dalam transaksi lalu di-rollback)

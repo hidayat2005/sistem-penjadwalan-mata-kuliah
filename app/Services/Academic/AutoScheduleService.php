@@ -132,7 +132,8 @@ class AutoScheduleService implements AutoScheduleServiceInterface
                 $items[] = $this->failedItem(
                     $course,
                     $urutan++,
-                    'Dosen pengampu tidak ditemukan (tidak ada riwayat mengampu dan tidak ada dosen aktif pada program studi yang sama).'
+                    'Mata kuliah ini belum punya dosen pengampu.',
+                    'Tambahkan dosen aktif pada program studi yang sama, atau isi riwayat mengampu MK ini.'
                 );
                 continue;
             }
@@ -170,10 +171,12 @@ class AutoScheduleService implements AutoScheduleServiceInterface
                 ));
 
                 if (empty($valid)) {
+                    $reason = $this->failureReason($ctx, $occupancy, $rooms);
                     $failed[] = $this->failedItem(
                         $ctx['course'],
                         $urutan++,
-                        $this->failureReason($ctx, $occupancy, $rooms)
+                        $reason['problem'],
+                        $reason['advice']
                     );
                     unset($remaining[$courseId]);
                     continue;
@@ -479,7 +482,7 @@ class AutoScheduleService implements AutoScheduleServiceInterface
                 $item->class_name ?? '',
                 $item->status->value,
                 $item->skor !== null ? number_format((float) $item->skor, 2, '.', '') : '',
-                $item->alasan_gagal ?? '',
+                $item->alasan_gagal !== null ? str_replace("\n", ' | Saran: ', $item->alasan_gagal) : '',
             ]);
         }
 
@@ -623,7 +626,10 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         return $candidateRank < $currentRank;
     }
 
-    private function failureReason(array $ctx, array $occupancy, Collection $rooms): string
+    /**
+     * @return array{problem: string, advice: string}
+     */
+    private function failureReason(array $ctx, array $occupancy, Collection $rooms): array
     {
         $students = $ctx['students'];
         $capacityRooms = $rooms->filter(
@@ -631,11 +637,17 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         );
 
         if ($capacityRooms->isEmpty()) {
-            return "Tidak ada ruangan aktif dengan kapasitas mencukupi ({$students} mahasiswa).";
+            return [
+                'problem' => "Tidak ada ruangan yang cukup menampung sekitar {$students} mahasiswa.",
+                'advice' => 'Tambahkan ruangan berkapasitas lebih besar, atau pecah kelas menjadi beberapa kelompok.',
+            ];
         }
 
         if (empty($ctx['slots'])) {
-            return "Durasi {$ctx['duration']} menit tidak muat dalam jam operasional 07:00–18:00.";
+            return [
+                'problem' => "Durasi kuliah {$ctx['duration']} menit tidak muat dalam jam operasional 07:00–18:00.",
+                'advice' => 'Kurangi SKS mata kuliah ini, karena waktunya melebihi jam kuliah yang tersedia.',
+            ];
         }
 
         $roomBlocked = 0;
@@ -658,12 +670,30 @@ class AutoScheduleService implements AutoScheduleServiceInterface
             }
         }
 
-        return "Tidak ada slot bebas konflik: ruangan terpakai pada {$roomBlocked} kombinasi, "
-            . "dosen bentrok pada {$lecturerBlocked} kombinasi, kelompok mahasiswa bentrok pada {$cohortBlocked} kombinasi.";
+        $crowded = [];
+        if ($cohortBlocked > 0) {
+            $crowded[] = 'kelas yang sama sudah punya kuliah lain di waktu itu';
+        }
+        if ($lecturerBlocked > 0) {
+            $crowded[] = 'dosen yang bersangkutan sudah mengajar di waktu itu';
+        }
+        if ($roomBlocked > 0) {
+            $crowded[] = 'ruangan sudah dipakai kelas lain';
+        }
+
+        $problem = 'Semua waktu dan ruangan yang mungkin sudah terpakai'
+            . (!empty($crowded) ? ' (' . implode('; ', $crowded) . ')' : '') . '.';
+
+        return [
+            'problem' => $problem,
+            'advice' => 'Coba jalankan ulang dengan opsi "Ganti jadwal Draft", atau sesuaikan dulu jadwal yang sudah ada agar ada waktu kosong.',
+        ];
     }
 
-    private function failedItem(Course $course, int $urutan, string $reason): array
+    private function failedItem(Course $course, int $urutan, string $problem, string $advice = ''): array
     {
+        $reason = $advice !== '' ? $problem . "\n" . $advice : $problem;
+
         return [
             'course_id' => $course->id,
             'lecturer_id' => null,

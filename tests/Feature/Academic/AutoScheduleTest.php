@@ -139,6 +139,28 @@ class AutoScheduleTest extends TestCase
         $this->assertNotNull(Schedule::find($draft->id), 'Preview tidak boleh menghapus jadwal lama.');
     }
 
+    public function test_show_menampilkan_alasan_gagal_beserta_saran(): void
+    {
+        $emptyProgram = StudyProgram::factory()->create();
+        Course::factory()->create([
+            'study_program_id' => $emptyProgram->id,
+            'semester_number' => 1,
+            'credit' => 3,
+            'status' => 'Aktif',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->post(route('auto-schedule.run'), ['semester_id' => $this->semester->id]);
+
+        $run = AutoScheduleRun::latest('id')->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->get(route('auto-schedule.show', $run->id))
+            ->assertOk()
+            ->assertSee('belum punya dosen pengampu')
+            ->assertSee('Saran:');
+    }
+
     public function test_show_run_tidak_dikenal_mengembalikan_404(): void
     {
         $this->actingAs($this->admin)

@@ -225,7 +225,9 @@ class AutoScheduleServiceTest extends TestCase
         $item = $run->items->firstOrFail();
         $this->assertSame(AutoScheduleItemStatus::GAGAL, $item->status);
         $this->assertSame($course->id, $item->course_id);
-        $this->assertStringContainsString('Dosen pengampu tidak ditemukan', (string) $item->alasan_gagal);
+        $this->assertStringContainsString('belum punya dosen pengampu', (string) $item->alasan_gagal);
+        $this->assertStringContainsString('Tambahkan dosen aktif', (string) $item->alasan_gagal);
+        $this->assertStringContainsString("\n", (string) $item->alasan_gagal);
     }
 
     public function test_run_gagal_ketika_tidak_ada_ruangan_berkapasitas_mencukupi(): void
@@ -243,7 +245,7 @@ class AutoScheduleServiceTest extends TestCase
         $this->assertSame(0, $run->scheduled_count);
         $item = $run->items->firstOrFail();
         $this->assertSame(AutoScheduleItemStatus::GAGAL, $item->status);
-        $this->assertStringContainsString('kapasitas mencukupi', (string) $item->alasan_gagal);
+        $this->assertStringContainsString('Tidak ada ruangan yang cukup', (string) $item->alasan_gagal);
     }
 
     public function test_run_tidak_menghasilkan_bentrok_ruang_dosen_dan_kelompok(): void

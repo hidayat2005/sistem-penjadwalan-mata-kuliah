@@ -156,6 +156,8 @@
 
 - [x] **Ekspor CSV hasil preview** — `AutoScheduleServiceInterface::exportCsv(int $runId): string` (header + seluruh item preview, item dilewati berstatus `Dilewati`), controller `export()` (`text/csv` + `Content-Disposition: attachment`, `404` bila run tak dikenal), route `GET /auto-schedule/{run}/export` (grup `role:admin`), tombol "Unduh CSV" pada halaman tinjauan.
   - Test: `AutoScheduleServiceTest` +3 (unit ekspor), `AutoScheduleTest` +3 (403 dosen, CSV + baris dilewati, 404) → **`php artisan test` 101 test / 455 assertions, semua lulus**.
+- [x] **Pesan kegagalan lebih ramah** — setiap MK gagal menyimpan alasan dua baris (masalah + saran tindakan) pada `alasan_gagal`; halaman tinjauan menampilkan saran dengan label "Saran:", CSV memakai pemisah ` | Saran: `. Pesan teknis ("slot bebas konflik", "hard constraint") diganti bahasa sehari-hari.
+  - Test: `AutoScheduleTest` +1 (tampilan alasan gagal + saran) → **`php artisan test` 102 test / 460 assertions, semua lulus**.
 
 ### Tahap 4 — Paket temuan rendah (SELESAI 21 Okt 2026)
 
