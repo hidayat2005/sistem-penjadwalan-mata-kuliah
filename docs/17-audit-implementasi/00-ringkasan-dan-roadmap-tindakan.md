@@ -157,7 +157,7 @@
 - [x] **R4 — N+1 skoring** (`calculateDetailScore`): pakai instance `course`/`room` yang sudah dimuat bila tersedia; fallback query untuk pemanggil lama (rekomendasi Top-3). Terverifikasi smoke test MySQL hasil identik & jauh lebih cepat.
 - [x] **R2 — parameter `$semesterId`**: dipertahankan (kompatibilitas signature publik) dan didokumentasikan sebagai penanda semester aktif yang tidak mengubah hasil saat ini.
 - [ ] **V4** — uji manual end-to-end HTTP (login → bentrok → rekomendasi → publish, termasuk alur penyusunan otomatis) — masih tertunda; perlu sesi browser.
-- [ ] **D** — `git init` & baseline commit — menunggu persetujuan (bukan git repo).
+- [x] **D — `git init` + commit baseline (SELESAI 21 Okt 2026):** repo git dibuat cabang `main`, identitas **lokal repo** (`Smart Academic <dev@smartacademic.local>`), `.gitignore` standar Laravel (`.env`, `vendor`, `node_modules`, `public/build` ter-ignore), commit pertama `afcdb62` — 367 file / 58.186 baris, **tanpa** file rahasia (`.env`/`.key`/`auth.json`/`.pem` tidak ter-stage). Tidak ada remote/push.
 
 ---
 

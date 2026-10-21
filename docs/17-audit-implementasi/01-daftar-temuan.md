@@ -174,5 +174,5 @@ Seluruh temuan di bawah **terverifikasi langsung dari kode** pada 20 Oktober 202
 |---|---|---|
 | **V1** | Isi & status migrasi MySQL `smart_academic` | `php artisan migrate:status` gagal: connection refused (MySQL mati). Nyalakan Laragon MySQL lalu ulangi. |
 | **V2** | Apakah seeding pernah dijalankan di MySQL itu | Bergantung V1; cek `SELECT COUNT(*) FROM users;` atau login admin. |
-| **V3** | Riwayat perubahan kode | Folder bukan git repo — tidak ada riwayat untuk diperiksa. |
+| **V3** | Riwayat perubahan kode | Folder bukan git repo — tidak ada riwayat untuk diperiksa. **SELESAI 21 Okt 2026:** `git init` + commit baseline `afcdb62` (cabang `main`). |
 | **V4** | Alur end-to-end HTTP (login → jadwal bentrok → rekomendasi → publish) | Butuh DB aktif; sengaja tidak dijalankan agar audit tanpa perubahan. Rencanakan sebagai pengujian manual pasca Tahap 0. |
