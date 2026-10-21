@@ -65,7 +65,7 @@ auto-schedule.index (GET)
 | Model | `app/Models/AutoScheduleRun.php`, `app/Models/AutoScheduleItem.php` |
 | Contract | `app/Contracts/Repositories/AutoScheduleRepositoryInterface.php`, `app/Contracts/Services/AutoScheduleServiceInterface.php` |
 | Repository | `app/Repositories/Eloquent/EloquentAutoScheduleRepository.php` |
-| Service | `app/Services/Academic/AutoScheduleService.php` (±703 baris) |
+| Service | `app/Services/Academic/AutoScheduleService.php` (±806 baris) |
 | Controller | `app/Http/Controllers/Academic/AutoScheduleController.php` |
 | Form Request | `app/Http/Requests/Schedule/RunAutoScheduleRequest.php` |
 | View | `resources/views/academic/auto-schedule/index.blade.php`, `show.blade.php` |
@@ -211,3 +211,4 @@ manual, deteksi konflik, rekomendasi Top-3, otorisasi, publikasi tidak berubah).
 - `database/migrations/2026_10_21_000001_create_auto_schedule_tables.php`
 - `routes/web.php` (grup `role:admin`), `resources/views/academic/auto-schedule/*`
 - `docs/16-teknologi-dan-rincian-sistem/05-algoritma-greedy.md` — bobot skor & predikat G3
+- `docs/17-audit-implementasi/04-catatan-progres-penyusunan-jadwal-otomatis.md` — worklog pengerjaan fitur

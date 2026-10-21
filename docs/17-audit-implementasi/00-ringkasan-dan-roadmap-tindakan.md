@@ -18,6 +18,7 @@
 | [01-daftar-temuan.md](01-daftar-temuan.md) | Seluruh temuan: prioritas, bukti file:line, dampak |
 | [02-rencana-perbaikan-dan-pengujian.md](02-rencana-perbaikan-dan-pengujian.md) | Urutan perbaikan berdasarkan dependensi, daftar pengujian, daftar konfirmasi |
 | [03-uji-manual-e2e.md](03-uji-manual-e2e.md) | Skenario uji manual end-to-end (V4): 13 langkah + checklist hasil |
+| [04-catatan-progres-penyusunan-jadwal-otomatis.md](04-catatan-progres-penyusunan-jadwal-otomatis.md) | Worklog kronologis pengerjaan fitur Penyusunan Jadwal Otomatis (keputusan, berkas, test, commit) |
 
 ---
 

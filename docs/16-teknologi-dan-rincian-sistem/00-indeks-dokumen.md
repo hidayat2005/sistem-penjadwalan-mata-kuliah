@@ -81,7 +81,7 @@ Solusi inti sistem ini adalah **mesin penjadwalan berbasis algoritma Greedy** ya
 | Migrasi | 28 file migrasi |
 | Seeder | 4 seeder (role/permission, admin, data contoh) |
 | Ukuran inti algoritma Greedy | ±709 baris kode (`GreedySchedulingService`) |
-| Ukuran service penyusunan otomatis | ±703 baris kode (`AutoScheduleService`) |
+| Ukuran service penyusunan otomatis | ±806 baris kode (`AutoScheduleService`) |
 
 ---
 
