@@ -66,6 +66,7 @@ class AutoScheduleTest extends TestCase
         $this->actingAs($dosen)->post(route('auto-schedule.run'), ['semester_id' => $this->semester->id])->assertForbidden();
         $this->actingAs($dosen)->post(route('auto-schedule.approve', 1))->assertForbidden();
         $this->actingAs($dosen)->post(route('auto-schedule.discard', 1))->assertForbidden();
+        $this->actingAs($dosen)->get(route('auto-schedule.export', 1))->assertForbidden();
     }
 
     public function test_index_menampilkan_kesiapan_semester_aktif(): void
@@ -216,5 +217,55 @@ class AutoScheduleTest extends TestCase
         $this->actingAs($this->admin)
             ->post(route('auto-schedule.discard', $run->id))
             ->assertSessionHasErrors('proposal');
+    }
+
+    public function test_export_csv_mengembalikan_header_dan_baris_terjadwal(): void
+    {
+        $this->actingAs($this->admin)
+            ->post(route('auto-schedule.run'), ['semester_id' => $this->semester->id]);
+
+        $run = AutoScheduleRun::latest('id')->firstOrFail();
+
+        $response = $this->actingAs($this->admin)->get(route('auto-schedule.export', $run->id));
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+
+        $content = $response->getContent();
+        $lines = array_values(array_filter(explode("\n", trim($content))));
+
+        $this->assertStringContainsString('hari,jam_mulai,jam_selesai,kode_mk,nama_mk,dosen,ruangan,kelas,status,skor,keterangan', $lines[0]);
+        $this->assertStringContainsString($this->course->code, $content);
+        $this->assertStringContainsString('Terjadwal', $content);
+    }
+
+    public function test_export_csv_menyertakan_baris_dilewati(): void
+    {
+        Schedule::factory()->create([
+            'course_id' => $this->course->id,
+            'lecturer_id' => $this->lecturer->id,
+            'room_id' => $this->room->id,
+            'semester_id' => $this->semester->id,
+            'publikasi_status' => 'Draft',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->post(route('auto-schedule.run'), ['semester_id' => $this->semester->id]);
+
+        $run = AutoScheduleRun::latest('id')->firstOrFail();
+
+        $content = $this->actingAs($this->admin)
+            ->get(route('auto-schedule.export', $run->id))
+            ->getContent();
+
+        $this->assertStringContainsString('Dilewati', $content);
+        $this->assertStringContainsString($this->course->code, $content);
+    }
+
+    public function test_export_run_tidak_dikenal_mengembalikan_404(): void
+    {
+        $this->actingAs($this->admin)
+            ->get(route('auto-schedule.export', 9999))
+            ->assertNotFound();
     }
 }

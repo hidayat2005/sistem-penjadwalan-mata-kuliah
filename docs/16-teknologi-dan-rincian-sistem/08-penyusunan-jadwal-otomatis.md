@@ -128,8 +128,17 @@ Metode berikut diubah menjadi `public` **tanpa mengubah perilaku**:
 | `/auto-schedule/{run}` | GET | `auto-schedule.show` | Tinjau hasil per hari + gagal/dilewati |
 | `/auto-schedule/{run}/approve` | POST | `auto-schedule.approve` | Setujui → jadwal Final |
 | `/auto-schedule/{run}/discard` | POST | `auto-schedule.discard` | Batalkan preview |
+| `/auto-schedule/{run}/export` | GET | `auto-schedule.export` | Unduh preview sebagai CSV |
 
 Seluruh route memakai middleware `['auth', 'role:admin']`.
+
+### Ekspor CSV
+
+`exportCsv(int $runId): string` menghasilkan CSV berheader
+`hari,jam_mulai,jam_selesai,kode_mk,nama_mk,dosen,ruangan,kelas,status,skor,keterangan`.
+Baris berisi seluruh item preview; item yang dilewati ditulis dengan status `Dilewati`.
+Controller mengembalikan `text/csv; charset=UTF-8` dengan `Content-Disposition: attachment`
+(`penyusunan-jadwal-{run}.csv`) dan `404` bila run tidak dikenal.
 
 ---
 
@@ -137,10 +146,10 @@ Seluruh route memakai middleware `['auth', 'role:admin']`.
 
 | Berkas | Isi | Skenario utama |
 |---|---|---|
-| `tests/Unit/Services/AutoScheduleServiceTest.php` | 12 test | readiness, preview tanpa mengubah jadwal, seleksi paritas, mode tanpa ganti/ganti terkunci, MK tanpa dosen, kapasitas tak mencukupi, invarian no-bentrok (ruang/dosen/kort), approve Final + histori, approve ganda, approve saat Draft hilang, discard |
-| `tests/Feature/Academic/AutoScheduleTest.php` | 12 test | 403 tanpa role admin & untuk dosen, halaman index, validasi `semester_id`, run → show, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve |
+| `tests/Unit/Services/AutoScheduleServiceTest.php` | 15 test | readiness, preview tanpa mengubah jadwal, seleksi paritas, mode tanpa ganti/ganti terkunci, MK tanpa dosen, kapasitas tak mencukupi, invarian no-bentrok (ruang/dosen/kort), approve Final + histori, approve ganda, approve saat Draft hilang, discard, ekspor CSV (header + baris terjadwal + baris dilewati + run tak dikenal) |
+| `tests/Feature/Academic/AutoScheduleTest.php` | 15 test | 403 tanpa role admin & untuk dosen (termasuk ekspor), halaman index, validasi `semester_id`, run → show, mode ganti, show 404, approve via HTTP, approve ganda, discard, discard setelah approve, unduh CSV, CSV baris dilewati, ekspor 404 |
 
-`php artisan test` → **92 test, 92 lulus, 430 assertions** (68 test lama tetap hijau: penjadwalan
+`php artisan test` → **101 test, 101 lulus, 455 assertions** (68 test lama tetap hijau: penjadwalan
 manual, deteksi konflik, rekomendasi Top-3, otorisasi, publikasi tidak berubah).
 
 ### Uji asap pada data nyata (MySQL `smart_academic`, dijalankan dalam transaksi lalu di-rollback)
@@ -171,7 +180,7 @@ manual, deteksi konflik, rekomendasi Top-3, otorisasi, publikasi tidak berubah).
 
 ## Referensi
 
-- `app/Services/Academic/AutoScheduleService.php` — logika preview/approve/discard
+- `app/Services/Academic/AutoScheduleService.php` — logika preview/approve/discard/ekspor CSV
 - `app/Services/Academic/GreedySchedulingService.php` — helper skoring & slot yang dipakai ulang
 - `database/migrations/2026_10_21_000001_create_auto_schedule_tables.php`
 - `routes/web.php` (grup `role:admin`), `resources/views/academic/auto-schedule/*`

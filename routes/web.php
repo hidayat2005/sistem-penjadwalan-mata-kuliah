@@ -46,6 +46,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('auto-schedule/{run}', [\App\Http\Controllers\Academic\AutoScheduleController::class, 'show'])
         ->whereNumber('run')
         ->name('auto-schedule.show');
+    Route::get('auto-schedule/{run}/export', [\App\Http\Controllers\Academic\AutoScheduleController::class, 'export'])
+        ->whereNumber('run')
+        ->name('auto-schedule.export');
     Route::post('auto-schedule/{run}/approve', [\App\Http\Controllers\Academic\AutoScheduleController::class, 'approve'])
         ->whereNumber('run')
         ->name('auto-schedule.approve');

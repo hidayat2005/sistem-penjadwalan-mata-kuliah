@@ -11,6 +11,7 @@ use App\Http\Requests\Schedule\RunAutoScheduleRequest;
 use App\Models\Semester;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -93,5 +94,19 @@ class AutoScheduleController extends Controller
         return redirect()
             ->route('auto-schedule.index')
             ->with('success', 'Preview dibatalkan. Jadwal resmi tidak berubah.');
+    }
+
+    public function export(int $run): Response
+    {
+        try {
+            $csv = $this->autoScheduleService->exportCsv($run);
+        } catch (ValidationException $e) {
+            abort(404);
+        }
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"penyusunan-jadwal-{$run}.csv\"",
+        ]);
     }
 }

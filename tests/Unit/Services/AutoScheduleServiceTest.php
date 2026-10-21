@@ -354,5 +354,49 @@ class AutoScheduleServiceTest extends TestCase
         $this->assertNotNull(Schedule::find($draft->id));
         $this->assertSame(1, Schedule::count());
     }
+
+    public function test_export_csv_menghasilkan_header_dan_baris_terjadwal(): void
+    {
+        $this->course(['code' => 'IF101', 'name' => 'Pemrograman Dasar']);
+        $run = $this->service->run($this->semester, false, $this->user->id);
+
+        $csv = $this->service->exportCsv($run->id);
+        $lines = array_values(array_filter(explode("\n", trim($csv))));
+
+        $this->assertSame(
+            'hari,jam_mulai,jam_selesai,kode_mk,nama_mk,dosen,ruangan,kelas,status,skor,keterangan',
+            $lines[0]
+        );
+        $this->assertStringContainsString('IF101', $lines[1]);
+        $this->assertStringContainsString('Pemrograman Dasar', $lines[1]);
+        $this->assertStringContainsString('Terjadwal', $lines[1]);
+    }
+
+    public function test_export_csv_menyertakan_baris_dilewati(): void
+    {
+        $this->course();
+        $run = $this->service->run($this->semester, false, $this->user->id);
+
+        $occupant = $this->course(['code' => 'IF202']);
+        Schedule::factory()->create([
+            'course_id' => $occupant->id,
+            'lecturer_id' => $this->lecturer->id,
+            'room_id' => $this->room->id,
+            'semester_id' => $this->semester->id,
+            'publikasi_status' => 'Draft',
+        ]);
+
+        $run = $this->service->run($this->semester, false, $this->user->id);
+        $csv = $this->service->exportCsv($run->id);
+
+        $this->assertStringContainsString('Dilewati', $csv);
+    }
+
+    public function test_export_csv_ditolak_ketika_run_tidak_dikenal(): void
+    {
+        $this->expectException(ValidationException::class);
+
+        $this->service->exportCsv(999999);
+    }
 }
 

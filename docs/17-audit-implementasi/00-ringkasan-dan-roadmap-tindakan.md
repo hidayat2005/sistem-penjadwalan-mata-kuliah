@@ -152,6 +152,11 @@
   - Test baru: `AutoScheduleServiceTest` (12) + `AutoScheduleTest` (12) → semua lulus.
   - Dokumentasi: `docs/16-teknologi-dan-rincian-sistem/08-penyusunan-jadwal-otomatis.md` + penyelarasan `00`–`07`.
 
+#### Penyempurnaan penyusunan otomatis (21 Okt 2026)
+
+- [x] **Ekspor CSV hasil preview** — `AutoScheduleServiceInterface::exportCsv(int $runId): string` (header + seluruh item preview, item dilewati berstatus `Dilewati`), controller `export()` (`text/csv` + `Content-Disposition: attachment`, `404` bila run tak dikenal), route `GET /auto-schedule/{run}/export` (grup `role:admin`), tombol "Unduh CSV" pada halaman tinjauan.
+  - Test: `AutoScheduleServiceTest` +3 (unit ekspor), `AutoScheduleTest` +3 (403 dosen, CSV + baris dilewati, 404) → **`php artisan test` 101 test / 455 assertions, semua lulus**.
+
 ### Tahap 4 — Paket temuan rendah (SELESAI 21 Okt 2026)
 
 - [x] **R5 — Filter jadwal mahasiswa** (`ScheduleController::index()`): pencocokan keliru `course->semester_number == student->semester` diganti **paritas semester** — `schedule->semester->number` (Ganjil/Genap) dibanding `student->semester`, tetap dibatasi `study_program_id`. Keputusan: varian (i). Test: `tests/Feature/Academic/StudentScheduleFilterTest.php` (3 test: ganjil/genap, lintas prodi, Draft tersembunyi).

@@ -452,6 +452,51 @@ class AutoScheduleService implements AutoScheduleServiceInterface
         $this->repository->updateRun($run, ['status' => AutoScheduleStatus::DISCARDED->value]);
     }
 
+    public function exportCsv(int $runId): string
+    {
+        $run = $this->repository->findRunWithItems($runId);
+
+        if ($run === null) {
+            throw ValidationException::withMessages(['proposal' => 'Preview tidak ditemukan.']);
+        }
+
+        $handle = fopen('php://temp', 'r+');
+
+        fputcsv($handle, [
+            'hari', 'jam_mulai', 'jam_selesai', 'kode_mk', 'nama_mk',
+            'dosen', 'ruangan', 'kelas', 'status', 'skor', 'keterangan',
+        ]);
+
+        foreach ($run->items as $item) {
+            fputcsv($handle, [
+                $item->day ?? '',
+                $item->start_time?->format('H:i') ?? '',
+                $item->end_time?->format('H:i') ?? '',
+                $item->course->code ?? '',
+                $item->course->name ?? '',
+                $item->lecturer->name ?? '',
+                $item->room->name ?? '',
+                $item->class_name ?? '',
+                $item->status->value,
+                $item->skor !== null ? number_format((float) $item->skor, 2, '.', '') : '',
+                $item->alasan_gagal ?? '',
+            ]);
+        }
+
+        foreach (($run->summary['skipped'] ?? []) as $skip) {
+            fputcsv($handle, [
+                '', '', '', $skip['code'] ?? '', $skip['name'] ?? '',
+                '', '', '', 'Dilewati', '', $skip['reason'] ?? '',
+            ]);
+        }
+
+        rewind($handle);
+        $csv = stream_get_contents($handle);
+        fclose($handle);
+
+        return $csv === false ? '' : $csv;
+    }
+
     /**
      * @return Collection<int, Course>
      */

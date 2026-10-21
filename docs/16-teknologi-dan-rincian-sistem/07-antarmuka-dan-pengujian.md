@@ -180,7 +180,7 @@ Digunakan pada dashboard untuk visualisasi:
 | Feature tests | `tests/Feature/` — menguji endpoint HTTP + interaksi DB |
 | Unit tests | `tests/Unit/` |
 
-### 7.2 Test yang Sudah Diimplementasikan (21 file, 95 test, 439 assertions)
+### 7.2 Test yang Sudah Diimplementasikan (21 file, 101 test, 455 assertions)
 
 | File | Cakupan |
 |---|---|
@@ -202,8 +202,8 @@ Digunakan pada dashboard untuk visualisasi:
 | `tests/Feature/Notification/NotificationTest.php` | Notifikasi: scope per user, mark-as-read, route destroy dihapus |
 | `tests/Feature/Database/AdminSeederTest.php` | Seeder admin & `email_verified_at` |
 | `tests/Feature/Database/HistoriJadwalEnumTest.php` | Enum `aksi` histori jadwal (`Rekomendasi`) |
-| `tests/Unit/Services/AutoScheduleServiceTest.php` | Penyusunan otomatis: readiness, preview tanpa mengubah jadwal, paritas semester, mode terkunci/ganti Draft, MK tanpa dosen & kapasitas, invarian no-bentrok, approve/discard |
-| `tests/Feature/Academic/AutoScheduleTest.php` | Endpoint `auto-schedule`: 403 non-admin & dosen, validasi, run → show, mode ganti, approve ganda, discard |
+| `tests/Unit/Services/AutoScheduleServiceTest.php` | Penyusunan otomatis: readiness, preview tanpa mengubah jadwal, paritas semester, mode terkunci/ganti Draft, MK tanpa dosen & kapasitas, invarian no-bentrok, approve/discard, ekspor CSV |
+| `tests/Feature/Academic/AutoScheduleTest.php` | Endpoint `auto-schedule`: 403 non-admin & dosen, validasi, run → show, mode ganti, approve ganda, discard, unduh CSV |
 | `tests/Feature/Academic/StudentScheduleFilterTest.php` | Filter "jadwal saya" mahasiswa memakai paritas semester (Ganjil/Genap) + prodi; Draft tidak tampil |
 
 ### 7.3 Struktur Direktori Test

@@ -30,4 +30,9 @@ interface AutoScheduleServiceInterface
      * Batalkan preview tanpa menyentuh jadwal resmi.
      */
     public function discard(int $runId): void;
+
+    /**
+     * Hasilkan konten CSV dari hasil penyusunan (usulan + gagal + dilewati).
+     */
+    public function exportCsv(int $runId): string;
 }

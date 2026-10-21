@@ -96,6 +96,10 @@
                             Jadwal Final/Dipublikasi tidak tersentuh.
                         </p>
                         <div class="flex gap-3">
+                            <a href="{{ route('auto-schedule.export', $run->id) }}"
+                               class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition">
+                                Unduh CSV
+                            </a>
                             @if($run->scheduled_count > 0)
                                 <form method="POST" action="{{ route('auto-schedule.approve', $run->id) }}"
                                       onsubmit="return confirm('Setujui hasil penyusunan ini? Jadwal akan disimpan dan Draft yang diganti akan dihapus.')">
@@ -115,6 +119,13 @@
                                 </button>
                             </form>
                         </div>
+                    </div>
+                @else
+                    <div class="mt-6 pt-6 border-t border-gray-100 flex justify-end">
+                        <a href="{{ route('auto-schedule.export', $run->id) }}"
+                           class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition">
+                            Unduh CSV
+                        </a>
                     </div>
                 @endif
             </div>
