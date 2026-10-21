@@ -61,6 +61,9 @@ Dokumen ini menjabarkan **E** (urutan perbaikan berdasarkan dependensi), **F** (
 
 ### F.4 Pengujian Manual End-to-End (setelah Tahap 0 + langkah 1–4)
 
+> **Versi terlengkap & terbaru:** [03-uji-manual-e2e.md](03-uji-manual-e2e.md) — 13 skenario
+> (termasuk penyusunan jadwal otomatis, filter per peran R5, otorisasi, registrasi ditutup) + checklist hasil.
+
 1. Login `admin@smartacademic.id` / `password` → dashboard terbuka tanpa halangan verifikasi.
 2. Buat jadwal yang **sengaja bentrok** ruangan dengan jadwal seeder → halaman konflik muncul, 3 rekomendasi berskor.
 3. Periksa **skor kapasitas** rekomendasi memakai jumlah mahasiswa masuk akal (bukan selalu berbasis 30 bila data ada) — verifikasi visual K1.
