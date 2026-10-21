@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Academic Scheduling & Classroom Management - Low Fidelity Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* =====================================================
+           WIREFRAME DESIGN SYSTEM - BLACK & WHITE ONLY
+           ===================================================== */
+        :root {
+            --wf-black: #000000;
+            --wf-dark: #222222;
+            --wf-medium: #888888;
+            --wf-light: #dddddd;
+            --wf-lighter: #f5f5f5;
+            --wf-white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--wf-white);
+            color: var(--wf-black);
+        }
+
+        /* Borders */
+        .wf-border { border: 2px solid var(--wf-black); }
+        .wf-border-thin { border: 1px solid var(--wf-dark); }
+        .wf-border-b { border-bottom: 2px solid var(--wf-black); }
+        .wf-border-r { border-right: 2px solid var(--wf-black); }
+        .wf-border-t { border-top: 2px solid var(--wf-black); }
+        .wf-border-l { border-left: 2px solid var(--wf-black); }
+
+        /* Backgrounds */
+        .wf-bg-white { background: var(--wf-white); }
+        .wf-bg-light { background: var(--wf-lighter); }
+        .wf-bg-medium { background: var(--wf-light); }
+        .wf-bg-dark { background: var(--wf-dark); color: var(--wf-white); }
+        .wf-bg-black { background: var(--wf-black); color: var(--wf-white); }
+
+        /* Placeholder Patterns */
+        .wf-placeholder {
+            background: repeating-linear-gradient(
+                45deg,
+                var(--wf-lighter),
+                var(--wf-lighter) 10px,
+                var(--wf-light) 10px,
+                var(--wf-light) 20px
+            );
+        }
+        .wf-placeholder-text { color: var(--wf-medium); font-style: italic; }
+        .wf-img-placeholder {
+            background: var(--wf-light);
+            border: 2px dashed var(--wf-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--wf-medium);
+            font-size: 10px;
+        }
+
+        /* Components */
+        .wf-card {
+            border: 2px solid var(--wf-black);
+            background: var(--wf-white);
+        }
+        .wf-card-hover:hover { background: var(--wf-lighter); cursor: pointer; }
+        .wf-input {
+            border: 2px solid var(--wf-black);
+            background: var(--wf-white);
+            padding: 8px 12px;
+            outline: none;
+        }
+        .wf-input:focus { border-width: 3px; }
+        .wf-btn {
+            border: 2px solid var(--wf-black);
+            padding: 8px 16px;
+            background: var(--wf-white);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .wf-btn:hover { background: var(--wf-lighter); }
+        .wf-btn-primary { background: var(--wf-black); color: var(--wf-white); }
+        .wf-btn-primary:hover { background: var(--wf-dark); }
+        .wf-btn-danger { border-color: var(--wf-black); background: var(--wf-white); }
+
+        /* Table */
+        .wf-table { width: 100%; border-collapse: collapse; }
+        .wf-table th, .wf-table td {
+            border: 1px solid var(--wf-dark);
+            padding: 10px;
+            text-align: left;
+        }
+        .wf-table th { background: var(--wf-lighter); font-weight: 700; }
+        .wf-table tr:hover { background: var(--wf-lighter); }
+
+        /* Status Indicators */
+        .wf-status {
+            width: 12px; height: 12px;
+            border: 2px solid var(--wf-black);
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .wf-status-green { background: var(--wf-white); }
+        .wf-status-red { background: var(--wf-black); }
+        .wf-status-yellow { background: var(--wf-light); }
+        .wf-status-gray { background: var(--wf-medium); }
+
+        /* Sidebar */
+        .wf-sidebar-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+        .wf-sidebar-item:hover { background: var(--wf-lighter); }
+        .wf-sidebar-item.active {
+            background: var(--wf-black);
+            color: var(--wf-white);
+            border-left-color: var(--wf-medium);
+        }
+
+        /* Modal */
+        .wf-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .wf-modal-overlay.active { display: flex; }
+        .wf-modal {
+            background: var(--wf-white);
+            border: 3px solid var(--wf-black);
+            width: 90%; max-width: 600px;
+            max-height: 90vh; overflow-y: auto;
+        }
+
+        /* Toast/Popup */
+        .wf-toast {
+            position: fixed;
+            top: 80px; right: 20px;
+            border: 2px solid var(--wf-black);
+            background: var(--wf-white);
+            padding: 16px;
+            z-index: 40;
+            display: none;
+            max-width: 320px;
+        }
+        .wf-toast.active { display: block; }
+
+        /* Loading Skeleton */
+        .wf-skeleton {
+            background: linear-gradient(90deg, var(--wf-lighter) 25%, var(--wf-light) 50%, var(--wf-lighter) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Empty State */
+        .wf-empty {
+            border: 2px dashed var(--wf-medium);
+            padding: 48px;
+            text-align: center;
+            color: var(--wf-medium);
+        }
+
+        /* Calendar Grid */
+        .wf-calendar-day {
+            border: 1px solid var(--wf-dark);
+            min-height: 80px;
+            padding: 4px;
+        }
+        .wf-calendar-day:hover { background: var(--wf-lighter); }
+
+        /* Chart Placeholder */
+        .wf-chart {
+            border: 2px solid var(--wf-black);
+            position: relative;
+            overflow: hidden;
+        }
+        .wf-chart-bar {
+            background: var(--wf-black);
+            margin: 2px;
+        }
+        .wf-chart-line {
+            stroke: var(--wf-black);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Pagination */
+        .wf-page-item {
+            border: 1px solid var(--wf-dark);
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        .wf-page-item:hover { background: var(--wf-lighter); }
+        .wf-page-item.active { background: var(--wf-black); color: var(--wf-white); }
+
+        /* Tooltip */
+        .wf-tooltip {
+            position: relative;
+        }
+        .wf-tooltip::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%; left: 50%;
+            transform: translateX(-50%);
+            background: var(--wf-black);
+            color: var(--wf-white);
+            padding: 4px 8px;
+            font-size: 11px;
+            white-space: nowrap;
+            display: none;
+        }
+        .wf-tooltip:hover::after { display: block; }
+
+        /* Mobile Menu */
+        .wf-mobile-menu {
+            position: fixed; inset: 0;
+            background: var(--wf-white);
+            z-index: 45;
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+        .wf-mobile-menu.open { transform: translateX(0); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--wf-lighter); }
+        ::-webkit-scrollbar-thumb { background: var(--wf-medium); }
+
+        /* Page transition */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* Responsive utilities */
+        @media (max-width: 1023px) {
+            .wf-sidebar-desktop { display: none; }
+        }
+        @media (min-width: 1024px) {
+            .wf-sidebar-mobile { display: none; }
+        }
+    </style>
+</head>
+<body class="overflow-hidden h-screen">
+
+<!-- =====================================================
+     MOBILE SIDEBAR OVERLAY
+     ===================================================== -->
+<div id="mobileMenu" class="wf-mobile-menu wf-sidebar-mobile">
+    <div class="h-14 wf-border-b flex items-center justify-between px-4 wf-bg-medium">
+        <span class="font-bold text-sm">MENU</span>
+        <button onclick="toggleMobileMenu()" class="wf-btn text-lg">&times;</button>
+    </div>
+    <nav class="py-2" id="mobileNav">
+        <!-- Populated by JS -->
+    </nav>
+</div>
+
+<!-- =====================================================
+     MAIN APP CONTAINER
+     ===================================================== -->
+<div class="flex h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 wf-border-r flex flex-col overflow-y-auto wf-bg-white wf-sidebar-desktop">
+        <!-- Brand -->
+        <div class="h-16 wf-border-b flex items-center px-4 wf-bg-medium gap-3">
+            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-xs font-bold">LOGO</div>
+            <div>
+                <div class="text-xs font-bold leading-tight">SMART ACADEMIC</div>
+                <div class="text-[10px] wf-placeholder-text">WIREFRAME v1.0</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 py-2" id="desktopNav">
+            <div class="px-4 py-2 text-[10px] font-bold wf-placeholder-text uppercase tracking-wider">Main</div>
+            <div class="wf-sidebar-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+                <span class="mr-2">□</span> Dashboard
+            </div>
+            <div class="wf-sidebar-item" data-page="jadwal" onclick="navigateTo('jadwal')">
+                <span class="mr-2">□</span> Jadwal Perkuliahan
+            </div>
+            <div class="wf-sidebar-item" data-page="kalender" onclick="navigateTo('kalender')">
+                <span class="mr-2">□</span> Kalender Akademik
+            </div>
+            <div class="wf-sidebar-item" data-page="utsuas" onclick="navigateTo('utsuas')">
+                <span class="mr-2">□</span> Jadwal UTS/UAS
+            </div>
+            <div class="wf-sidebar-item" data-page="jadwaldosen" onclick="navigateTo('jadwaldosen')">
+                <span class="mr-2">□</span> Jadwal Dosen
+            </div>
+            <div class="wf-sidebar-item" data-page="jadwalmahasiswa" onclick="navigateTo('jadwalmahasiswa')">
+                <span class="mr-2">□</span> Jadwal Mahasiswa
+            </div>
+
+            <div class="px-4 py-2 text-[10px] font-bold wf-placeholder-text uppercase tracking-wider mt-4">Master Data</div>
+            <div class="wf-sidebar-item" data-page="matkul" onclick="navigateTo('matkul')">
+                <span class="mr-2">□</span> Manajemen Mata Kuliah
+            </div>
+            <div class="wf-sidebar-item" data-page="ruangan" onclick="navigateTo('ruangan')">
+                <span class="mr-2">□</span> Manajemen Ruangan
+            </div>
+            <div class="wf-sidebar-item" data-page="statusruangan" onclick="navigateTo('statusruangan')">
+                <span class="mr-2">□</span> Status Ruangan
+            </div>
+
+            <div class="px-4 py-2 text-[10px] font-bold wf-placeholder-text uppercase tracking-wider mt-4">Informasi</div>
+            <div class="wf-sidebar-item" data-page="pengumuman" onclick="navigateTo('pengumuman')">
+                <span class="mr-2">□</span> Pengumuman
+            </div>
+            <div class="wf-sidebar-item" data-page="notifikasi" onclick="navigateTo('notifikasi')">
+                <span class="mr-2">□</span> Notifikasi
+                <span class="ml-auto bg-black text-white text-[10px] px-1.5 py-0.5">3</span>
+            </div>
+            <div class="wf-sidebar-item" data-page="laporan" onclick="navigateTo('laporan')">
+                <span class="mr-2">□</span> Laporan
+            </div>
+
+            <div class="px-4 py-2 text-[10px] font-bold wf-placeholder-text uppercase tracking-wider mt-4">Sistem</div>
+            <div class="wf-sidebar-item" data-page="profil" onclick="navigateTo('profil')">
+                <span class="mr-2">□</span> Profil
+            </div>
+            <div class="wf-sidebar-item" data-page="pengaturan" onclick="navigateTo('pengaturan')">
+                <span class="mr-2">□</span> Pengaturan
+            </div>
+            <div class="wf-sidebar-item" onclick="showToast('Logout clicked - Wireframe Demo')">
+                <span class="mr-2">□</span> Logout
+            </div>
+        </nav>
+
+        <!-- Bottom User -->
+        <div class="p-4 wf-border-t wf-bg-light">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full wf-border wf-img-placeholder">FOTO</div>
+                <div class="overflow-hidden">
+                    <div class="text-xs font-bold truncate">Dr. Budi Santoso</div>
+                    <div class="text-[10px] wf-placeholder-text">Super Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- HEADER -->
+        <header class="h-16 wf-border-b flex items-center justify-between px-4 wf-bg-light shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileMenu()" class="wf-btn lg:hidden text-lg">☰</button>
+                <div class="relative">
+                    <input type="text" placeholder="Cari jadwal, ruangan, dosen..." 
+                           class="wf-input w-64 lg:w-80 text-sm">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs wf-placeholder-text">🔍</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 text-xs">
+                    <span class="wf-border px-2 py-1 wf-bg-white font-semibold">Semester Ganjil 2025/2026</span>
+                    <span class="wf-border px-2 py-1 wf-bg-white">30 Jun 2026</span>
+                </div>
+                <button class="relative wf-btn p-2" onclick="showToast('Notifikasi: 3 pesan baru')">
+                    <span class="text-lg">🔔</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-black text-white text-[10px] flex items-center justify-center rounded-full">3</span>
+                </button>
+                <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('profil')">
+                    <div class="w-8 h-8 rounded-full wf-border wf-img-placeholder text-[8px]">FOTO</div>
+                    <span class="hidden lg:block text-xs font-semibold">Dr. Budi Santoso</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- BREADCRUMB -->
+        <div class="h-10 wf-border-b flex items-center px-4 text-xs shrink-0 wf-bg-white">
+            <span class="wf-placeholder-text">Home</span>
+            <span class="mx-2 wf-placeholder-text">/</span>
+            <span id="breadcrumbCurrent" class="font-semibold">Dashboard</span>
+        </div>
+
+        <!-- CONTENT SCROLL AREA -->
+        <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-white">
+
+            <!-- =====================================================
+                 PAGE: DASHBOARD
+                 ===================================================== -->
+            <section id="page-dashboard" class="page-section active">
+                <!-- Page Title & Actions -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Dashboard</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Ringkasan aktivitas akademik hari ini</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm" onclick="showModal('modal-loading')">Refresh Data</button>
+                        <button class="wf-btn wf-btn-primary text-sm">Export Laporan</button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards Row 1 -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="wf-card p-4">
+                        <div class="text-xs wf-placeholder-text mb-1">Total Mata Kuliah</div>
+                        <div class="text-2xl font-bold">142</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">▲ 5% dari semester lalu</div>
+                    </div>
+                    <div class="wf-card p-4">
+                        <div class="text-xs wf-placeholder-text mb-1">Total Dosen</div>
+                        <div class="text-2xl font-bold">87</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">▲ 2 dosen baru</div>
+                    </div>
+                    <div class="wf-card p-4">
+                        <div class="text-xs wf-placeholder-text mb-1">Total Mahasiswa</div>
+                        <div class="text-2xl font-bold">3,420</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">▼ 1% dari semester lalu</div>
+                    </div>
+                    <div class="wf-card p-4">
+                        <div class="text-xs wf-placeholder-text mb-1">Total Ruangan</div>
+                        <div class="text-2xl font-bold">48</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">4 dalam maintenance</div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards Row 2 -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="wf-card p-4 wf-card-hover" onclick="navigateTo('statusruangan')">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="wf-status wf-status-green"></span>
+                            <span class="text-xs wf-placeholder-text">Ruangan Kosong</span>
+                        </div>
+                        <div class="text-2xl font-bold">12</div>
+                    </div>
+                    <div class="wf-card p-4 wf-card-hover" onclick="navigateTo('statusruangan')">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="wf-status wf-status-red"></span>
+                            <span class="text-xs wf-placeholder-text">Sedang Dipakai</span>
+                        </div>
+                        <div class="text-2xl font-bold">32</div>
+                    </div>
+                    <div class="wf-card p-4">
+                        <div class="text-xs wf-placeholder-text mb-1">Jadwal Hari Ini</div>
+                        <div class="text-2xl font-bold">28</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">6 kelas sudah selesai</div>
+                    </div>
+                    <div class="wf-card p-4 wf-card-hover" onclick="navigateTo('pengumuman')">
+                        <div class="text-xs wf-placeholder-text mb-1">Pengumuman Baru</div>
+                        <div class="text-2xl font-bold">5</div>
+                        <div class="text-[10px] mt-2 wf-placeholder-text">2 perubahan jadwal</div>
+                    </div>
+                </div>
+
+                <!-- Main Widget Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <!-- Left Column (2/3) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Jadwal Hari Ini Widget -->
+                        <div class="wf-card">
+                            <div class="flex justify-between items-center p-4 wf-border-b">
+                                <h2 class="font-bold">Jadwal Hari Ini</h2>
+                                <button class="wf-btn text-xs" onclick="navigateTo('jadwal')">Lihat Semua</button>
+                            </div>
+                            <div class="p-4">
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-4 p-3 wf-border-thin wf-bg-light">
+                                        <div class="text-center min-w-[60px]">
+                                            <div class="text-xs font-bold">08:00</div>
+                                            <div class="text-[10px] wf-placeholder-text">- 10:00</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-semibold text-sm">Algoritma & Pemrograman</div>
+                                            <div class="text-xs wf-placeholder-text">Dr. Andi Wijaya • R. 301 • Gd. A</div>
+                                        </div>
+                                        <span class="text-[10px] wf-border px-2 py-1 wf-bg-white">Berlangsung</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-3 wf-border-thin">
+                                        <div class="text-center min-w-[60px]">
+                                            <div class="text-xs font-bold">10:00</div>
+                                            <div class="text-[10px] wf-placeholder-text">- 12:00</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-semibold text-sm">Basis Data Lanjut</div>
+                                            <div class="text-xs wf-placeholder-text">Prof. Siti Aminah • R. 205 • Gd. B</div>
+                                        </div>
+                                        <span class="text-[10px] wf-border px-2 py-1 wf-bg-white">Akan Datang</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-3 wf-border-thin">
+                                        <div class="text-center min-w-[60px]">
+                                            <div class="text-xs font-bold">13:00</div>
+                                            <div class="text-[10px] wf-placeholder-text">- 15:00</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-semibold text-sm">Jaringan Komputer</div>
+                                            <div class="text-xs wf-placeholder-text">Dr. Rudi Hartono • Lab. Jaringan • Gd. C</div>
+                                        </div>
+                                        <span class="text-[10px] wf-border px-2 py-1 wf-bg-white">Akan Datang</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aktivitas Akademik -->
+                        <div class="wf-card">
+                            <div class="p-4 wf-border-b">
+                                <h2 class="font-bold">Aktivitas Akademik Hari Ini</h2>
+                            </div>
+                            <div class="p-4">
+                                <div class="relative border-l-2 border-black ml-3 space-y-6">
+                                    <div class="relative pl-6">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-black border-2 border-white"></div>
+                                        <div class="text-xs font-bold">08:00</div>
+                                        <div class="text-sm">Perkuliahan dimulai - Sesi Pagi</div>
+                                        <div class="text-xs wf-placeholder-text">12 ruangan aktif</div>
+                                    </div>
+                                    <div class="relative pl-6">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-white border-2 border-black"></div>
+                                        <div class="text-xs font-bold">09:30</div>
+                                        <div class="text-sm">Perubahan Ruangan: R.301 → R.302</div>
+                                        <div class="text-xs wf-placeholder-text">Algoritma & Pemrograman</div>
+                                    </div>
+                                    <div class="relative pl-6">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-black border-2 border-white"></div>
+                                        <div class="text-xs font-bold">12:00</div>
+                                        <div class="text-sm">Istirahat & Sholat Dzuhur</div>
+                                    </div>
+                                    <div class="relative pl-6">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-white border-2 border-black"></div>
+                                        <div class="text-xs font-bold">13:00</div>
+                                        <div class="text-sm">Perkuliahan Sesi Siang Dimulai</div>
+                                        <div class="text-xs wf-placeholder-text">8 ruangan aktif</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart: Penggunaan Ruangan -->
+                        <div class="wf-card">
+                            <div class="p-4 wf-border-b">
+                                <h2 class="font-bold">Grafik Penggunaan Ruangan (Minggu Ini)</h2>
+                            </div>
+                            <div class="p-4">
+                                <div class="wf-chart h-48 flex items-end justify-around px-4 pb-6 pt-4">
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 60%"></div>
+                                        <span class="text-[10px] font-bold">Sen</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 80%"></div>
+                                        <span class="text-[10px] font-bold">Sel</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 45%"></div>
+                                        <span class="text-[10px] font-bold">Rab</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 90%"></div>
+                                        <span class="text-[10px] font-bold">Kam</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 70%"></div>
+                                        <span class="text-[10px] font-bold">Jum</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2 flex-1">
+                                        <div class="wf-chart-bar w-8" style="height: 30%"></div>
+                                        <span class="text-[10px] font-bold">Sab</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center gap-4 mt-2 text-[10px]">
+                                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-black inline-block"></span> Ruangan Terpakai</span>
+                                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-white border border-black inline-block"></span> Ruangan Kosong</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (1/3) -->
+                    <div class="space-y-6">
+                        <!-- Mini Calendar -->
+                        <div class="wf-card">
+                            <div class="p-4 wf-border-b flex justify-between items-center">
+                                <h2 class="font-bold text-sm">Kalender Mini</h2>
+                                <span class="text-xs font-semibold">Juni 2026</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="grid grid-cols-7 gap-1 text-center text-xs mb-2">
+                                    <span class="font-bold">M</span><span class="font-bold">S</span><span class="font-bold">S</span><span class="font-bold">R</span><span class="font-bold">K</span><span class="font-bold">J</span><span class="font-bold">S</span>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1 text-center text-xs">
+                                    <span class="p-2 wf-placeholder-text">29</span><span class="p-2 wf-placeholder-text">30</span>
+                                    <span class="p-2 wf-placeholder-text">31</span><span class="p-2">1</span><span class="p-2">2</span><span class="p-2">3</span><span class="p-2">4</span>
+                                    <span class="p-2">5</span><span class="p-2">6</span><span class="p-2">7</span><span class="p-2">8</span><span class="p-2">9</span><span class="p-2">10</span><span class="p-2">11</span>
+                                    <span class="p-2">12</span><span class="p-2">13</span><span class="p-2">14</span><span class="p-2">15</span><span class="p-2">16</span><span class="p-2">17</span><span class="p-2">18</span>
+                                    <span class="p-2">19</span><span class="p-2">20</span><span class="p-2">21</span><span class="p-2">22</span><span class="p-2">23</span><span class="p-2">24</span><span class="p-2">25</span>
+                                    <span class="p-2">26</span><span class="p-2">27</span><span class="p-2 wf-bg-black text-white font-bold">28</span><span class="p-2">29</span><span class="p-2">30</span><span class="p-2 wf-placeholder-text">1</span><span class="p-2 wf-placeholder-text">2</span>
+                                </div>
+                                <div class="mt-3 space-y-1 text-[10px]">
+                                    <div class="flex items-center gap-2"><span class="w-2 h-2 bg-black"></span> UTS Mulai (28 Jun)</div>
+                                    <div class="flex items-center gap-2"><span class="w-2 h-2 border border-black"></span> Hari Ini</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengumuman Terbaru -->
+                        <div class="wf-card">
+                            <div class="p-4 wf-border-b flex justify-between items-center">
+                                <h2 class="font-bold text-sm">Pengumuman Terbaru</h2>
+                                <button class="text-xs wf-placeholder-text" onclick="navigateTo('pengumuman')">Lihat Semua</button>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="wf-border-thin p-3 cursor-pointer hover:bg-gray-50">
+                                    <div class="text-[10px] wf-placeholder-text mb-1">30 Jun 2026 • Akademik</div>
+                                    <div class="text-xs font-semibold">Perubahan Jadwal UTS Semester Ganjil</div>
+                                    <div class="text-[10px] wf-placeholder-text mt-1">Jadwal UTS dimajukan 1 hari...</div>
+                                </div>
+                                <div class="wf-border-thin p-3 cursor-pointer hover:bg-gray-50">
+                                    <div class="text-[10px] wf-placeholder-text mb-1">29 Jun 2026 • Ruangan</div>
+                                    <div class="text-xs font-semibold">Maintenance AC Gedung C</div>
+                                    <div class="text-[10px] wf-placeholder-text mt-1">Ruangan 301-305 dipindahkan...</div>
+                                </div>
+                                <div class="wf-border-thin p-3 cursor-pointer hover:bg-gray-50">
+                                    <div class="text-[10px] wf-placeholder-text mb-1">28 Jun 2026 • Umum</div>
+                                    <div class="text-xs font-semibold">Libur Nasional - Idul Adha</div>
+                                    <div class="text-[10px] wf-placeholder-text mt-1">Kampus libur tanggal 6-7 Juli...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aktivitas Terakhir -->
+                        <div class="wf-card">
+                            <div class="p-4 wf-border-b">
+                                <h2 class="font-bold text-sm">Aktivitas Terakhir</h2>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-8 rounded-full wf-border shrink-0 wf-img-placeholder text-[8px]"></div>
+                                    <div>
+                                        <div class="text-xs"><span class="font-semibold">Admin Akademik</span> menambahkan jadwal</div>
+                                        <div class="text-[10px] wf-placeholder-text">2 jam yang lalu</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-8 rounded-full wf-border shrink-0 wf-img-placeholder text-[8px]"></div>
+                                    <div>
+                                        <div class="text-xs"><span class="font-semibold">Sistem</span> mendeteksi bentrok jadwal</div>
+                                        <div class="text-[10px] wf-placeholder-text">5 jam yang lalu</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-8 rounded-full wf-border shrink-0 wf-img-placeholder text-[8px]"></div>
+                                    <div>
+                                        <div class="text-xs"><span class="font-semibold">Dr. Andi</span> mengubah ruangan</div>
+                                        <div class="text-[10px] wf-placeholder-text">Kemarin, 14:30</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik Perkuliahan -->
+                <div class="wf-card mb-6">
+                    <div class="p-4 wf-border-b">
+                        <h2 class="font-bold">Statistik Perkuliahan Semester Ini</h2>
+                    </div>
+                    <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-xs font-semibold mb-2">Distribusi SKS per Hari</div>
+                            <div class="wf-chart h-32 flex items-end justify-around">
+                                <div class="wf-chart-bar w-6" style="height: 40%"></div>
+                                <div class="wf-chart-bar w-6" style="height: 70%"></div>
+                                <div class="wf-chart-bar w-6" style="height: 55%"></div>
+                                <div class="wf-chart-bar w-6" style="height: 80%"></div>
+                                <div class="wf-chart-bar w-6" style="height: 60%"></div>
+                            </div>
+                            <div class="flex justify-around text-[10px] mt-1">
+                                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold mb-2">Beban Mengajar per Fakultas</div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-xs"><span class="w-16">FTEIC</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 75%"></div></div><span>75%</span></div>
+                                <div class="flex items-center gap-2 text-xs"><span class="w-16">FTI</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 60%"></div></div><span>60%</span></div>
+                                <div class="flex items-center gap-2 text-xs"><span class="w-16">FEB</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 45%"></div></div><span>45%</span></div>
+                                <div class="flex items-center gap-2 text-xs"><span class="w-16">FISIP</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 30%"></div></div><span>30%</span></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold mb-2">Tingkat Penggunaan Gedung</div>
+                            <div class="space-y-3">
+                                <div class="wf-border-thin p-2">
+                                    <div class="flex justify-between text-xs mb-1"><span>Gedung A</span><span>85%</span></div>
+                                    <div class="h-2 wf-bg-light"><div class="h-full bg-black" style="width: 85%"></div></div>
+                                </div>
+                                <div class="wf-border-thin p-2">
+                                    <div class="flex justify-between text-xs mb-1"><span>Gedung B</span><span>72%</span></div>
+                                    <div class="h-2 wf-bg-light"><div class="h-full bg-black" style="width: 72%"></div></div>
+                                </div>
+                                <div class="wf-border-thin p-2">
+                                    <div class="flex justify-between text-xs mb-1"><span>Gedung C</span><span>60%</span></div>
+                                    <div class="h-2 wf-bg-light"><div class="h-full bg-black" style="width: 60%"></div></div>
+                                </div>
+                                <div class="wf-border-thin p-2">
+                                    <div class="flex justify-between text-xs mb-1"><span>Laboratorium</span><span>90%</span></div>
+                                    <div class="h-2 wf-bg-light"><div class="h-full bg-black" style="width: 90%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: JADWAL PERKULIAHAN
+                 ===================================================== -->
+            <section id="page-jadwal" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Jadwal Perkuliahan</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Kelola seluruh jadwal perkuliahan semester aktif</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm" onclick="showModal('modal-filter')">Filter Lanjutan</button>
+                        <button class="wf-btn wf-btn-primary text-sm" onclick="showModal('modal-form-jadwal')">+ Tambah Jadwal</button>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <select class="wf-input text-sm"><option>Fakultas...</option><option>FTEIC</option><option>FTI</option></select>
+                        <select class="wf-input text-sm"><option>Prodi...</option><option>Informatika</option><option>Sistem Informasi</option></select>
+                        <select class="wf-input text-sm"><option>Semester...</option><option>1</option><option>3</option></select>
+                        <select class="wf-input text-sm"><option>Kelas...</option><option>A</option><option>B</option></select>
+                        <select class="wf-input text-sm"><option>Hari...</option><option>Senin</option><option>Selasa</option></select>
+                        <select class="wf-input text-sm"><option>Gedung...</option><option>Gedung A</option><option>Gedung B</option></select>
+                    </div>
+                    <div class="flex gap-2 mt-3">
+                        <input type="text" placeholder="Cari mata kuliah, dosen, atau ruangan..." class="wf-input flex-1 text-sm">
+                        <button class="wf-btn text-sm">Cari</button>
+                    </div>
+                </div>
+
+                <!-- View Toggle -->
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-xs wf-btn-primary">Tabel</button>
+                        <button class="wf-btn text-xs">Mingguan</button>
+                        <button class="wf-btn text-xs">Bulanan</button>
+                        <button class="wf-btn text-xs">Kalender</button>
+                    </div>
+                    <div class="text-xs wf-placeholder-text">Menampilkan 1-10 dari 142 jadwal</div>
+                </div>
+
+                <!-- Table -->
+                <div class="wf-card overflow-x-auto mb-6">
+                    <table class="wf-table min-w-[1000px]">
+                        <thead>
+                            <tr>
+                                <th class="w-10"><input type="checkbox" class="w-4 h-4"></th>
+                                <th>Hari</th><th>Jam</th><th>Mata Kuliah</th><th>Dosen</th>
+                                <th>Ruangan</th><th>Gedung</th><th>SKS</th><th>Status</th><th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Senin</td><td>08:00 - 10:00</td><td class="font-semibold">Algoritma & Pemrograman</td>
+                                <td>Dr. Andi Wijaya</td><td>R. 301</td><td>Gedung A</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Senin</td><td>10:00 - 12:00</td><td class="font-semibold">Basis Data Lanjut</td>
+                                <td>Prof. Siti Aminah</td><td>R. 205</td><td>Gedung B</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Senin</td><td>13:00 - 15:00</td><td class="font-semibold">Jaringan Komputer</td>
+                                <td>Dr. Rudi Hartono</td><td>Lab. Jaringan</td><td>Gedung C</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr class="wf-bg-light">
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Selasa</td><td>08:00 - 10:00</td><td class="font-semibold">Pemrograman Web</td>
+                                <td>Dr. Budi Santoso</td><td>Lab. Komputer</td><td>Gedung C</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr class="wf-bg-light">
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Selasa</td><td>10:00 - 12:00</td><td class="font-semibold">Kecerdasan Buatan</td>
+                                <td>Prof. Dini Anggraini</td><td>R. 401</td><td>Gedung A</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs wf-bg-black text-white">Dipesan</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr class="wf-bg-light">
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Selasa</td><td>13:00 - 15:00</td><td class="font-semibold">Sistem Operasi</td>
+                                <td>Dr. Eko Prasetyo</td><td>R. 302</td><td>Gedung A</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Rabu</td><td>08:00 - 10:00</td><td class="font-semibold">Rekayasa Perangkat Lunak</td>
+                                <td>Prof. Fauzan Maulana</td><td>R. 201</td><td>Gedung B</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Rabu</td><td>10:00 - 12:00</td><td class="font-semibold">Pemrograman Mobile</td>
+                                <td>Dr. Gilang Ramadhan</td><td>Lab. Mobile</td><td>Gedung C</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Rabu</td><td>13:00 - 15:00</td><td class="font-semibold">Keamanan Informasi</td>
+                                <td>Prof. Hana Dewi</td><td>R. 303</td><td>Gedung A</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs wf-bg-black text-white">Dipesan</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                            <tr class="wf-bg-light">
+                                <td><input type="checkbox" class="w-4 h-4"></td>
+                                <td>Kamis</td><td>08:00 - 10:00</td><td class="font-semibold">Data Mining</td>
+                                <td>Dr. Indah Permata</td><td>R. 402</td><td>Gedung A</td><td>3</td>
+                                <td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td>
+                                <td><button class="text-xs wf-btn py-1 px-2" onclick="showModal('modal-detail-jadwal')">Detail</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-between items-center">
+                    <div class="text-xs wf-placeholder-text">Menampilkan 1-10 dari 142 data</div>
+                    <div class="flex gap-1">
+                        <button class="wf-page-item text-xs">&laquo;</button>
+                        <button class="wf-page-item text-xs active">1</button>
+                        <button class="wf-page-item text-xs">2</button>
+                        <button class="wf-page-item text-xs">3</button>
+                        <button class="wf-page-item text-xs">...</button>
+                        <button class="wf-page-item text-xs">15</button>
+                        <button class="wf-page-item text-xs">&raquo;</button>
+                    </div>
+                </div>
+
+                <!-- Empty State (Hidden by default, shown for demo) -->
+                <div class="wf-empty mt-6 hidden" id="empty-jadwal">
+                    <div class="text-4xl mb-2">📭</div>
+                    <div class="font-bold text-sm">Tidak ada jadwal ditemukan</div>
+                    <div class="text-xs wf-placeholder-text mt-1">Coba ubah filter atau kata kunci pencarian</div>
+                    <button class="wf-btn mt-3 text-sm" onclick="document.getElementById('empty-jadwal').classList.add('hidden')">Reset Filter</button>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: KALENDER AKADEMIK
+                 ===================================================== -->
+            <section id="page-kalender" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Kalender Akademik</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Kalender akademik tahun ajaran 2025/2026</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">&lt; Prev</button>
+                        <span class="wf-border px-4 py-2 text-sm font-semibold">Juli 2026 - Juni 2027</span>
+                        <button class="wf-btn text-sm">Next &gt;</button>
+                        <button class="wf-btn wf-btn-primary text-sm" onclick="showModal('modal-event')">+ Tambah Event</button>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap gap-4 mb-6 text-xs">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-black border border-black"></span> Awal/Akhir Semester</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-white border-2 border-black"></span> UTS</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-gray-400 border border-black"></span> UAS</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 border-2 border-dashed border-black"></span> Libur</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-black border border-black rounded-full"></span> Wisuda</span>
+                </div>
+
+                <!-- Big Calendar -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="grid grid-cols-7 gap-px bg-black border-2 border-black">
+                        <!-- Headers -->
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Senin</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Selasa</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Rabu</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Kamis</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Jumat</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Sabtu</div>
+                        <div class="bg-gray-100 p-3 text-center text-xs font-bold">Minggu</div>
+
+                        <!-- Week 1 -->
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs text-gray-400">29</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs text-gray-400">30</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">1</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">2</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">3</span>
+                            <div class="mt-1 text-[9px] bg-black text-white p-1">PKKMB</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">4</span>
+                            <div class="mt-1 text-[9px] bg-black text-white p-1">PKKMB</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold text-red-600">5</span></div>
+
+                        <!-- Week 2 -->
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">6</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">7</span>
+                            <div class="mt-1 text-[9px] border-2 border-black p-1 font-bold">Awal Semester</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">8</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">9</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">10</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">11</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold text-red-600">12</span></div>
+
+                        <!-- Week 3 -->
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">13</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">14</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">15</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">16</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">17</span>
+                            <div class="mt-1 text-[9px] border-2 border-black p-1">Registrasi UTS</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">18</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold text-red-600">19</span></div>
+
+                        <!-- Week 4 -->
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">20</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">21</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">22</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">23</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">24</span>
+                            <div class="mt-1 text-[9px] bg-gray-400 text-white p-1">UTS Mulai</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">25</span>
+                            <div class="mt-1 text-[9px] bg-gray-400 text-white p-1">UTS</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold text-red-600">26</span></div>
+
+                        <!-- Week 5 -->
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">27</span>
+                            <div class="mt-1 text-[9px] bg-gray-400 text-white p-1">UTS</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">28</span>
+                            <div class="mt-1 text-[9px] bg-gray-400 text-white p-1">UTS Selesai</div>
+                        </div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">29</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">30</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs font-bold">31</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs text-gray-400">1</span></div>
+                        <div class="bg-white p-2 min-h-[100px]"><span class="text-xs text-gray-400">2</span></div>
+                    </div>
+                </div>
+
+                <!-- Event List -->
+                <div class="wf-card">
+                    <div class="p-4 wf-border-b"><h2 class="font-bold">Daftar Event Akademik</h2></div>
+                    <div class="p-4">
+                        <div class="wf-table-wrapper overflow-x-auto">
+                            <table class="wf-table">
+                                <thead><tr><th>Tanggal</th><th>Event</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>3-4 Juli 2026</td><td>PKKMB</td><td>Umum</td><td>Pengenalan Kehidupan Kampus</td></tr>
+                                    <tr><td>7 Juli 2026</td><td>Awal Semester Ganjil</td><td>Semester</td><td>Perkuliahan dimulai</td></tr>
+                                    <tr><td>17 Juli 2026</td><td>Registrasi UTS</td><td>Registrasi</td><td>Pendaftaran UTS</td></tr>
+                                    <tr><td>24-28 Juli 2026</td><td>UTS Semester Ganjil</td><td>Ujian</td><td>Ujian Tengah Semester</td></tr>
+                                    <tr><td>6-7 Juli 2026</td><td>Libur Idul Adha</td><td>Libur</td><td>Libur Nasional</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: JADWAL UTS/UAS
+                 ===================================================== -->
+            <section id="page-utsuas" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Jadwal UTS & UAS</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Jadwal ujian tengah semester dan akhir semester</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Export PDF</button>
+                        <button class="wf-btn wf-btn-primary text-sm">+ Tambah Jadwal Ujian</button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex gap-2 mb-6">
+                    <button class="wf-btn wf-btn-primary text-sm">UTS Semester Ganjil</button>
+                    <button class="wf-btn text-sm">UAS Semester Ganjil</button>
+                    <button class="wf-btn text-sm">UTS Semester Genap</button>
+                    <button class="wf-btn text-sm">UAS Semester Genap</button>
+                </div>
+
+                <!-- Filter -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <select class="wf-input text-sm"><option>Fakultas...</option></select>
+                        <select class="wf-input text-sm"><option>Program Studi...</option></select>
+                        <select class="wf-input text-sm"><option>Semester...</option></select>
+                        <select class="wf-input text-sm"><option>Mata Kuliah...</option></select>
+                    </div>
+                </div>
+
+                <!-- Table UTS -->
+                <div class="wf-card overflow-x-auto">
+                    <table class="wf-table min-w-[900px]">
+                        <thead>
+                            <tr><th>Tanggal</th><th>Jam</th><th>Mata Kuliah</th><th>Dosen</th><th>Ruangan</th><th>Kelas</th><th>Peserta</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>24 Jul 2026</td><td>08:00 - 10:00</td><td class="font-semibold">Algoritma & Pemrograman</td><td>Dr. Andi Wijaya</td><td>R. 301</td><td>A, B</td><td>60</td><td><span class="wf-border px-2 py-1 text-xs">Terjadwal</span></td></tr>
+                            <tr><td>24 Jul 2026</td><td>10:00 - 12:00</td><td class="font-semibold">Basis Data Lanjut</td><td>Prof. Siti Aminah</td><td>R. 302</td><td>A</td><td>35</td><td><span class="wf-border px-2 py-1 text-xs">Terjadwal</span></td></tr>
+                            <tr><td>24 Jul 2026</td><td>13:00 - 15:00</td><td class="font-semibold">Jaringan Komputer</td><td>Dr. Rudi Hartono</td><td>R. 303</td><td>B</td><td>30</td><td><span class="wf-border px-2 py-1 text-xs">Terjadwal</span></td></tr>
+                            <tr><td>25 Jul 2026</td><td>08:00 - 10:00</td><td class="font-semibold">Pemrograman Web</td><td>Dr. Budi Santoso</td><td>Lab. Komputer</td><td>A, B, C</td><td>90</td><td><span class="wf-border px-2 py-1 text-xs">Terjadwal</span></td></tr>
+                            <tr><td>25 Jul 2026</td><td>10:00 - 12:00</td><td class="font-semibold">Kecerdasan Buatan</td><td>Prof. Dini Anggraini</td><td>R. 401</td><td>A</td><td>40</td><td><span class="wf-border px-2 py-1 text-xs">Terjadwal</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-center mt-4">
+                    <div class="flex gap-1">
+                        <button class="wf-page-item text-xs">&laquo;</button>
+                        <button class="wf-page-item text-xs active">1</button>
+                        <button class="wf-page-item text-xs">2</button>
+                        <button class="wf-page-item text-xs">3</button>
+                        <button class="wf-page-item text-xs">&raquo;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: JADWAL DOSEN
+                 ===================================================== -->
+            <section id="page-jadwaldosen" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Jadwal Dosen</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Cari dan lihat jadwal mengajar dosen</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Export</button>
+                    </div>
+                </div>
+
+                <!-- Search Dosen -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="flex gap-3">
+                        <input type="text" placeholder="Cari nama dosen..." class="wf-input flex-1 text-sm">
+                        <select class="wf-input text-sm w-48"><option>Semua Fakultas</option></select>
+                        <select class="wf-input text-sm w-48"><option>Semua Prodi</option></select>
+                        <button class="wf-btn text-sm">Cari</button>
+                    </div>
+                </div>
+
+                <!-- Dosen Profile Card -->
+                <div class="wf-card p-6 mb-6">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="w-24 h-24 wf-border wf-img-placeholder shrink-0"></div>
+                        <div class="flex-1">
+                            <h2 class="text-xl font-bold">Dr. Andi Wijaya, M.Kom</h2>
+                            <div class="text-sm wf-placeholder-text mt-1">NIDN: 0012345678</div>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="wf-border px-2 py-1 text-xs">Fakultas Teknik Elektro & Informatika</span>
+                                <span class="wf-border px-2 py-1 text-xs">Informatika</span>
+                                <span class="wf-border px-2 py-1 text-xs">S1</span>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                                <div class="wf-border-thin p-2 text-center">
+                                    <div class="text-lg font-bold">18</div>
+                                    <div class="text-[10px] wf-placeholder-text">Jam Mengajar</div>
+                                </div>
+                                <div class="wf-border-thin p-2 text-center">
+                                    <div class="text-lg font-bold">6</div>
+                                    <div class="text-[10px] wf-placeholder-text">Mata Kuliah</div>
+                                </div>
+                                <div class="wf-border-thin p-2 text-center">
+                                    <div class="text-lg font-bold">3</div>
+                                    <div class="text-[10px] wf-placeholder-text">Kelas</div>
+                                </div>
+                                <div class="wf-border-thin p-2 text-center">
+                                    <div class="text-lg font-bold">4</div>
+                                    <div class="text-[10px] wf-placeholder-text">SKS Total</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Schedule -->
+                <div class="wf-card mb-6">
+                    <div class="p-4 wf-border-b flex justify-between items-center">
+                        <h2 class="font-bold">Jadwal Mingguan</h2>
+                        <div class="flex gap-2">
+                            <button class="wf-btn text-xs">&lt;</button>
+                            <span class="text-xs font-semibold px-2">Minggu Ini</span>
+                            <button class="wf-btn text-xs">&gt;</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <div class="min-w-[800px] grid grid-cols-6 gap-px bg-black border-2 border-black">
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Jam</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Senin</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Selasa</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Rabu</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Kamis</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Jumat</div>
+
+                            <div class="bg-white p-2 text-xs text-center">08:00-10:00</div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Algoritma</div><div class="text-[10px]">R.301</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Data Mining</div><div class="text-[10px]">R.402</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Pemrograman</div><div class="text-[10px]">Lab.1</div></div></div>
+
+                            <div class="bg-white p-2 text-xs text-center">10:00-12:00</div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Basis Data</div><div class="text-[10px]">R.205</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">AI</div><div class="text-[10px]">R.401</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+
+                            <div class="bg-white p-2 text-xs text-center">13:00-15:00</div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Jaringan</div><div class="text-[10px]">Lab.C</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Mobile</div><div class="text-[10px]">Lab.M</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Keamanan</div><div class="text-[10px]">R.303</div></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaching Status -->
+                <div class="wf-card">
+                    <div class="p-4 wf-border-b"><h2 class="font-bold">Status Mengajar Hari Ini</h2></div>
+                    <div class="p-4">
+                        <div class="flex items-center gap-4 p-3 wf-border-thin wf-bg-light">
+                            <div class="text-center min-w-[60px]">
+                                <div class="text-xs font-bold">08:00</div>
+                                <div class="text-[10px] wf-placeholder-text">- 10:00</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold text-sm">Algoritma & Pemrograman</div>
+                                <div class="text-xs wf-placeholder-text">R. 301 • Gd. A • Kelas A</div>
+                            </div>
+                            <span class="text-[10px] wf-border px-2 py-1 wf-bg-black text-white">Sedang Berlangsung</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: JADWAL MAHASISWA
+                 ===================================================== -->
+            <section id="page-jadwalmahasiswa" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Jadwal Mahasiswa</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Selamat datang, <span class="font-semibold">Ahmad Rizky</span> (NIM: 2101234567)</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Cetak Jadwal</button>
+                        <button class="wf-btn text-sm">Export ICS</button>
+                    </div>
+                </div>
+
+                <!-- Today's Schedule Highlight -->
+                <div class="wf-card p-4 mb-6 wf-bg-light">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-bold">Jadwal Hari Ini - Senin, 30 Juni 2026</h2>
+                        <span class="text-xs wf-border px-2 py-1 wf-bg-white">Semester 5</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 p-3 wf-border bg-white">
+                            <div class="text-center min-w-[80px]">
+                                <div class="text-sm font-bold">08:00</div>
+                                <div class="text-[10px] wf-placeholder-text">s/d 10:00</div>
+                            </div>
+                            <div class="w-px h-10 bg-black"></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Algoritma & Pemrograman Lanjut</div>
+                                <div class="text-xs wf-placeholder-text">Dr. Andi Wijaya • R. 301 • Gd. A</div>
+                            </div>
+                            <span class="text-[10px] wf-border px-2 py-1">3 SKS</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 wf-border bg-white">
+                            <div class="text-center min-w-[80px]">
+                                <div class="text-sm font-bold">10:00</div>
+                                <div class="text-[10px] wf-placeholder-text">s/d 12:00</div>
+                            </div>
+                            <div class="w-px h-10 bg-black"></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Basis Data Lanjut</div>
+                                <div class="text-xs wf-placeholder-text">Prof. Siti Aminah • R. 205 • Gd. B</div>
+                            </div>
+                            <span class="text-[10px] wf-border px-2 py-1">3 SKS</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 wf-border bg-white">
+                            <div class="text-center min-w-[80px]">
+                                <div class="text-sm font-bold">13:00</div>
+                                <div class="text-[10px] wf-placeholder-text">s/d 15:00</div>
+                            </div>
+                            <div class="w-px h-10 bg-black"></div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Jaringan Komputer</div>
+                                <div class="text-xs wf-placeholder-text">Dr. Rudi Hartono • Lab. Jaringan • Gd. C</div>
+                            </div>
+                            <span class="text-[10px] wf-border px-2 py-1">3 SKS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Schedule -->
+                <div class="wf-card mb-6">
+                    <div class="p-4 wf-border-b"><h2 class="font-bold">Jadwal Mingguan</h2></div>
+                    <div class="overflow-x-auto p-4">
+                        <div class="min-w-[800px] grid grid-cols-6 gap-px bg-black border-2 border-black">
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Jam</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Senin</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Selasa</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Rabu</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Kamis</div>
+                            <div class="bg-gray-100 p-3 text-xs font-bold text-center">Jumat</div>
+
+                            <div class="bg-white p-2 text-xs text-center">08:00-10:00</div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Algoritma</div><div class="text-[10px]">R.301</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Pemrograman Web</div><div class="text-[10px]">Lab.1</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">RPL</div><div class="text-[10px]">R.201</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Data Mining</div><div class="text-[10px]">R.402</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+
+                            <div class="bg-white p-2 text-xs text-center">10:00-12:00</div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Basis Data</div><div class="text-[10px]">R.205</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">AI</div><div class="text-[10px]">R.401</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Mobile</div><div class="text-[10px]">Lab.M</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Keamanan</div><div class="text-[10px]">R.303</div></div></div>
+
+                            <div class="bg-white p-2 text-xs text-center">13:00-15:00</div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Jaringan</div><div class="text-[10px]">Lab.C</div></div></div>
+                            <div class="bg-white p-2 text-xs"><div class="wf-border-thin p-1 bg-gray-50"><div class="font-semibold">Sistem Operasi</div><div class="text-[10px]">R.302</div></div></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                            <div class="bg-white p-2 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Schedule Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Jadwal UTS</h2></div>
+                        <div class="p-4 space-y-3">
+                            <div class="wf-border-thin p-3">
+                                <div class="text-xs font-bold">24 Juli 2026 • 08:00</div>
+                                <div class="text-sm font-semibold mt-1">Algoritma & Pemrograman</div>
+                                <div class="text-xs wf-placeholder-text">R. 301 • Dr. Andi Wijaya</div>
+                            </div>
+                            <div class="wf-border-thin p-3">
+                                <div class="text-xs font-bold">25 Juli 2026 • 10:00</div>
+                                <div class="text-sm font-semibold mt-1">Basis Data Lanjut</div>
+                                <div class="text-xs wf-placeholder-text">R. 302 • Prof. Siti Aminah</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Jadwal UAS</h2></div>
+                        <div class="p-4 space-y-3">
+                            <div class="wf-border-thin p-3 wf-placeholder">
+                                <div class="text-xs font-bold">Belum tersedia</div>
+                                <div class="text-sm mt-1">Jadwal UAS akan diumumkan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: MANAJEMEN MATA KULIAH
+                 ===================================================== -->
+            <section id="page-matkul" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Manajemen Mata Kuliah</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Kelola data mata kuliah dan kurikulum</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Import Excel</button>
+                        <button class="wf-btn wf-btn-primary text-sm" onclick="showModal('modal-matkul')">+ Tambah Mata Kuliah</button>
+                    </div>
+                </div>
+
+                <!-- Filter -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <select class="wf-input text-sm"><option>Fakultas...</option></select>
+                        <select class="wf-input text-sm"><option>Prodi...</option></select>
+                        <select class="wf-input text-sm"><option>Semester...</option></select>
+                        <input type="text" placeholder="Cari mata kuliah..." class="wf-input text-sm">
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="wf-card overflow-x-auto mb-6">
+                    <table class="wf-table min-w-[800px]">
+                        <thead>
+                            <tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Semester</th><th>Prodi</th><th>Dosen Pengampu</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>IF101</td><td class="font-semibold">Algoritma & Pemrograman</td><td>3</td><td>1</td><td>Informatika</td><td>Dr. Andi Wijaya</td><td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td><td><button class="text-xs wf-btn py-1 px-2">Edit</button></td></tr>
+                            <tr><td>IF201</td><td class="font-semibold">Basis Data Lanjut</td><td>3</td><td>3</td><td>Informatika</td><td>Prof. Siti Aminah</td><td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td><td><button class="text-xs wf-btn py-1 px-2">Edit</button></td></tr>
+                            <tr><td>IF301</td><td class="font-semibold">Jaringan Komputer</td><td>3</td><td>5</td><td>Informatika</td><td>Dr. Rudi Hartono</td><td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td><td><button class="text-xs wf-btn py-1 px-2">Edit</button></td></tr>
+                            <tr><td>IF302</td><td class="font-semibold">Pemrograman Web</td><td>3</td><td>5</td><td>Informatika</td><td>Dr. Budi Santoso</td><td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td><td><button class="text-xs wf-btn py-1 px-2">Edit</button></td></tr>
+                            <tr><td>IF303</td><td class="font-semibold">Kecerdasan Buatan</td><td>3</td><td>5</td><td>Informatika</td><td>Prof. Dini Anggraini</td><td><span class="wf-border px-2 py-1 text-xs">Aktif</span></td><td><button class="text-xs wf-btn py-1 px-2">Edit</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <div class="text-xs wf-placeholder-text">Menampilkan 1-5 dari 45 mata kuliah</div>
+                    <div class="flex gap-1">
+                        <button class="wf-page-item text-xs">&laquo;</button>
+                        <button class="wf-page-item text-xs active">1</button>
+                        <button class="wf-page-item text-xs">2</button>
+                        <button class="wf-page-item text-xs">3</button>
+                        <button class="wf-page-item text-xs">&raquo;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: MANAJEMEN RUANGAN
+                 ===================================================== -->
+            <section id="page-ruangan" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Manajemen Ruangan</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Kelola data ruangan dan fasilitas</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Export Data</button>
+                        <button class="wf-btn wf-btn-primary text-sm" onclick="showModal('modal-ruangan')">+ Tambah Ruangan</button>
+                    </div>
+                </div>
+
+                <!-- Filter -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <select class="wf-input text-sm"><option>Gedung...</option></select>
+                        <select class="wf-input text-sm"><option>Tipe Ruangan...</option></select>
+                        <select class="wf-input text-sm"><option>Kapasitas...</option></select>
+                        <input type="text" placeholder="Cari ruangan..." class="wf-input text-sm">
+                    </div>
+                </div>
+
+                <!-- Room Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="text-lg font-bold">R. 301</div>
+                                <div class="text-xs wf-placeholder-text">Gedung A • Lantai 3</div>
+                            </div>
+                            <span class="wf-border px-2 py-1 text-[10px]">Kelas</span>
+                        </div>
+                        <div class="text-xs mb-3">Kapasitas: <span class="font-semibold">40</span> mahasiswa</div>
+                        <div class="text-[10px] wf-placeholder-text mb-2">Fasilitas:</div>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ AC</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Proyektor</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Whiteboard</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☐ Smart TV</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☐ Komputer</span>
+                        </div>
+                        <div class="mt-3 pt-3 wf-border-t flex justify-between items-center">
+                            <span class="text-[10px] wf-placeholder-text">Tingkat Penggunaan</span>
+                            <span class="text-xs font-bold">85%</span>
+                        </div>
+                        <div class="h-2 wf-bg-light wf-border-thin mt-1"><div class="h-full bg-black" style="width: 85%"></div></div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="text-lg font-bold">Lab. Jaringan</div>
+                                <div class="text-xs wf-placeholder-text">Gedung C • Lantai 1</div>
+                            </div>
+                            <span class="wf-border px-2 py-1 text-[10px]">Laboratorium</span>
+                        </div>
+                        <div class="text-xs mb-3">Kapasitas: <span class="font-semibold">30</span> mahasiswa</div>
+                        <div class="text-[10px] wf-placeholder-text mb-2">Fasilitas:</div>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ AC</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Proyektor</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Smart TV</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Komputer</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Internet</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Laboratorium</span>
+                        </div>
+                        <div class="mt-3 pt-3 wf-border-t flex justify-between items-center">
+                            <span class="text-[10px] wf-placeholder-text">Tingkat Penggunaan</span>
+                            <span class="text-xs font-bold">92%</span>
+                        </div>
+                        <div class="h-2 wf-bg-light wf-border-thin mt-1"><div class="h-full bg-black" style="width: 92%"></div></div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="text-lg font-bold">R. 205</div>
+                                <div class="text-xs wf-placeholder-text">Gedung B • Lantai 2</div>
+                            </div>
+                            <span class="wf-border px-2 py-1 text-[10px]">Kelas</span>
+                        </div>
+                        <div class="text-xs mb-3">Kapasitas: <span class="font-semibold">35</span> mahasiswa</div>
+                        <div class="text-[10px] wf-placeholder-text mb-2">Fasilitas:</div>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ AC</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Proyektor</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Whiteboard</span>
+                            <span class="wf-border px-2 py-1 text-[10px]">☑ Smart TV</span>
+                        </div>
+                        <div class="mt-3 pt-3 wf-border-t flex justify-between items-center">
+                            <span class="text-[10px] wf-placeholder-text">Tingkat Penggunaan</span>
+                            <span class="text-xs font-bold">72%</span>
+                        </div>
+                        <div class="h-2 wf-bg-light wf-border-thin mt-1"><div class="h-full bg-black" style="width: 72%"></div></div>
+                    </div>
+                </div>
+
+                <!-- Chart: Usage -->
+                <div class="wf-card">
+                    <div class="p-4 wf-border-b"><h2 class="font-bold">Grafik Tingkat Penggunaan Ruangan</h2></div>
+                    <div class="p-4">
+                        <div class="wf-chart h-64 flex items-end justify-around px-8 pb-8 pt-4">
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 85%"></div>
+                                <span class="text-[10px] font-bold text-center">R.301<br>Gd.A</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 72%"></div>
+                                <span class="text-[10px] font-bold text-center">R.205<br>Gd.B</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 92%"></div>
+                                <span class="text-[10px] font-bold text-center">Lab.Jar<br>Gd.C</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 60%"></div>
+                                <span class="text-[10px] font-bold text-center">R.401<br>Gd.A</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 45%"></div>
+                                <span class="text-[10px] font-bold text-center">R.102<br>Gd.B</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="wf-chart-bar w-12" style="height: 78%"></div>
+                                <span class="text-[10px] font-bold text-center">Lab.Kom<br>Gd.C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: STATUS RUANGAN (REAL-TIME)
+                 ===================================================== -->
+            <section id="page-statusruangan" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Status Ruangan Real-Time</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Pantau kondisi ruangan secara langsung</p>
+                    </div>
+                    <div class="flex gap-2 items-center">
+                        <span class="flex items-center gap-1 text-xs"><span class="wf-status wf-status-green"></span> Kosong</span>
+                        <span class="flex items-center gap-1 text-xs"><span class="wf-status wf-status-red"></span> Dipakai</span>
+                        <span class="flex items-center gap-1 text-xs"><span class="wf-status wf-status-yellow"></span> Dipesan</span>
+                        <span class="flex items-center gap-1 text-xs"><span class="wf-status wf-status-gray"></span> Maintenance</span>
+                    </div>
+                </div>
+
+                <!-- Smart Room Finder -->
+                <div class="wf-card p-4 mb-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="font-bold text-sm">🔍 Smart Room Finder</span>
+                        <span class="text-xs wf-placeholder-text">Cari ruangan kosong berdasarkan:</span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                        <select class="wf-input text-sm"><option>Hari Ini</option><option>Senin</option><option>Selasa</option></select>
+                        <select class="wf-input text-sm"><option>Jam...</option><option>08:00</option><option>10:00</option></select>
+                        <select class="wf-input text-sm"><option>Gedung...</option><option>Semua</option></select>
+                        <select class="wf-input text-sm"><option>Kapasitas...</option><option>&gt;30</option><option>&gt;40</option></select>
+                        <button class="wf-btn wf-btn-primary text-sm">Cari Ruangan</button>
+                    </div>
+                </div>
+
+                <!-- Room Status Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Room: In Use -->
+                    <div class="wf-card p-4 wf-bg-light">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 301</div>
+                            <span class="wf-border px-2 py-1 text-[10px] wf-bg-black text-white">Sedang Dipakai</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung A • Kapasitas 40</div>
+                        <div class="wf-border-thin p-2 bg-white mb-2">
+                            <div class="text-xs font-semibold">Algoritma & Pemrograman</div>
+                            <div class="text-[10px] wf-placeholder-text">Dr. Andi Wijaya</div>
+                            <div class="text-[10px] wf-placeholder-text">08:00 - 10:00</div>
+                        </div>
+                        <div class="text-[10px] wf-placeholder-text">Jadwal Berikutnya:</div>
+                        <div class="text-[10px]">Basis Data (10:00 - 12:00)</div>
+                    </div>
+
+                    <!-- Room: Empty -->
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 302</div>
+                            <span class="wf-border px-2 py-1 text-[10px]">Kosong</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung A • Kapasitas 40</div>
+                        <div class="wf-empty py-4">
+                            <div class="text-xs">Ruangan tersedia</div>
+                            <div class="text-[10px] wf-placeholder-text">Siap digunakan</div>
+                        </div>
+                        <div class="text-[10px] wf-placeholder-text">Jadwal Berikutnya:</div>
+                        <div class="text-[10px]">Sistem Operasi (13:00 - 15:00)</div>
+                    </div>
+
+                    <!-- Room: Booked -->
+                    <div class="wf-card p-4 wf-bg-light">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 401</div>
+                            <span class="wf-border px-2 py-1 text-[10px] wf-bg-medium">Dipesan</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung A • Kapasitas 50</div>
+                        <div class="wf-border-thin p-2 bg-white mb-2">
+                            <div class="text-xs font-semibold">Kecerdasan Buatan</div>
+                            <div class="text-[10px] wf-placeholder-text">Prof. Dini Anggraini</div>
+                            <div class="text-[10px] wf-placeholder-text">10:00 - 12:00 (Akan Datang)</div>
+                        </div>
+                        <div class="text-[10px] wf-placeholder-text">Saat ini: Kosong hingga 10:00</div>
+                    </div>
+
+                    <!-- Room: Maintenance -->
+                    <div class="wf-card p-4 wf-bg-light">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 105</div>
+                            <span class="wf-border px-2 py-1 text-[10px] bg-gray-400 text-white">Maintenance</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung B • Kapasitas 35</div>
+                        <div class="wf-empty py-4">
+                            <div class="text-xs">Sedang Maintenance</div>
+                            <div class="text-[10px] wf-placeholder-text">Estimasi selesai: 3 hari</div>
+                        </div>
+                        <div class="text-[10px] wf-placeholder-text">Perbaikan AC & Proyektor</div>
+                    </div>
+
+                    <!-- More rooms -->
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">Lab. Jaringan</div>
+                            <span class="wf-border px-2 py-1 text-[10px] wf-bg-black text-white">Sedang Dipakai</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung C • Kapasitas 30</div>
+                        <div class="wf-border-thin p-2 bg-white mb-2">
+                            <div class="text-xs font-semibold">Jaringan Komputer</div>
+                            <div class="text-[10px] wf-placeholder-text">Dr. Rudi Hartono</div>
+                            <div class="text-[10px] wf-placeholder-text">08:00 - 10:00</div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 205</div>
+                            <span class="wf-border px-2 py-1 text-[10px]">Kosong</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung B • Kapasitas 35</div>
+                        <div class="wf-empty py-4">
+                            <div class="text-xs">Ruangan tersedia</div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 303</div>
+                            <span class="wf-border px-2 py-1 text-[10px] wf-bg-black text-white">Sedang Dipakai</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung A • Kapasitas 40</div>
+                        <div class="wf-border-thin p-2 bg-white mb-2">
+                            <div class="text-xs font-semibold">Keamanan Informasi</div>
+                            <div class="text-[10px] wf-placeholder-text">Prof. Hana Dewi</div>
+                            <div class="text-[10px] wf-placeholder-text">08:00 - 10:00</div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 wf-bg-light">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-lg font-bold">R. 402</div>
+                            <span class="wf-border px-2 py-1 text-[10px] wf-bg-medium">Dipesan</span>
+                        </div>
+                        <div class="text-xs wf-placeholder-text mb-3">Gedung A • Kapasitas 50</div>
+                        <div class="wf-border-thin p-2 bg-white mb-2">
+                            <div class="text-xs font-semibold">Data Mining</div>
+                            <div class="text-[10px] wf-placeholder-text">Dr. Indah Permata</div>
+                            <div class="text-[10px] wf-placeholder-text">13:00 - 15:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Classroom Status Summary -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="wf-card p-4 text-center">
+                        <div class="text-3xl font-bold">48</div>
+                        <div class="text-xs wf-placeholder-text">Total Ruangan</div>
+                    </div>
+                    <div class="wf-card p-4 text-center">
+                        <div class="text-3xl font-bold">32</div>
+                        <div class="text-xs wf-placeholder-text">Sedang Dipakai</div>
+                    </div>
+                    <div class="wf-card p-4 text-center">
+                        <div class="text-3xl font-bold">12</div>
+                        <div class="text-xs wf-placeholder-text">Kosong</div>
+                    </div>
+                    <div class="wf-card p-4 text-center">
+                        <div class="text-3xl font-bold">4</div>
+                        <div class="text-xs wf-placeholder-text">Maintenance</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: PENGUMUMAN
+                 ===================================================== -->
+            <section id="page-pengumuman" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Pengumuman</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Informasi dan pengumuman akademik</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Filter</button>
+                        <button class="wf-btn wf-btn-primary text-sm" onclick="showModal('modal-pengumuman')">+ Buat Pengumuman</button>
+                    </div>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button class="wf-btn wf-btn-primary text-xs">Semua</button>
+                    <button class="wf-btn text-xs">Perubahan Jadwal</button>
+                    <button class="wf-btn text-xs">Perubahan Ruangan</button>
+                    <button class="wf-btn text-xs">Libur</button>
+                    <button class="wf-btn text-xs">Agenda Kampus</button>
+                    <button class="wf-btn text-xs">Akademik</button>
+                </div>
+
+                <!-- Announcement Cards -->
+                <div class="space-y-4">
+                    <div class="wf-card p-4">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-12 h-12 wf-border wf-img-placeholder shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="wf-border px-2 py-1 text-[10px] font-bold">PERUBAHAN JADWAL</span>
+                                    <span class="text-[10px] wf-placeholder-text">30 Juni 2026 • 09:00 WIB</span>
+                                    <span class="text-[10px] wf-border px-2 py-1 wf-bg-black text-white">PENTING</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-1">Perubahan Jadwal UTS Semester Ganjil 2025/2026</h3>
+                                <p class="text-sm wf-placeholder-text mb-3">Diumumkan bahwa jadwal UTS Semester Ganjil dimajukan 1 hari dari tanggal semula. Mohon perhatikan jadwal baru yang telah diupdate di sistem.</p>
+                                <div class="flex gap-2">
+                                    <button class="wf-btn text-xs">Lihat Detail</button>
+                                    <button class="wf-btn text-xs">Bagikan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-12 h-12 wf-border wf-img-placeholder shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="wf-border px-2 py-1 text-[10px] font-bold">PERUBAHAN RUANGAN</span>
+                                    <span class="text-[10px] wf-placeholder-text">29 Juni 2026 • 14:30 WIB</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-1">Maintenance AC Gedung C</h3>
+                                <p class="text-sm wf-placeholder-text mb-3">Seluruh ruangan di Gedung C lantai 1-3 akan mengalami pemindahan jadwal sementara karena maintenance AC. Perkuliahan di ruangan 301-305 dipindahkan ke Gedung B.</p>
+                                <div class="flex gap-2">
+                                    <button class="wf-btn text-xs">Lihat Detail</button>
+                                    <button class="wf-btn text-xs">Daftar Ruangan Terdampak</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-12 h-12 wf-border wf-img-placeholder shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="wf-border px-2 py-1 text-[10px] font-bold">LIBUR</span>
+                                    <span class="text-[10px] wf-placeholder-text">28 Juni 2026 • 10:00 WIB</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-1">Libur Nasional - Idul Adha 1447 H</h3>
+                                <p class="text-sm wf-placeholder-text mb-3">Kampus akan libur pada tanggal 6-7 Juli 2026 dalam rangka memperingati Idul Adha 1447 Hijriah. Seluruh aktivitas akademik diliburkan.</p>
+                                <div class="flex gap-2">
+                                    <button class="wf-btn text-xs">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-12 h-12 wf-border wf-img-placeholder shrink-0"></div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="wf-border px-2 py-1 text-[10px] font-bold">AGENDA KAMPUS</span>
+                                    <span class="text-[10px] wf-placeholder-text">27 Juni 2026 • 08:00 WIB</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-1">Seminar Nasional Teknologi Informasi 2026</h3>
+                                <p class="text-sm wf-placeholder-text mb-3">Seminar nasional akan dilaksanakan pada tanggal 15 Juli 2026 di Auditorium Utama. Pendaftaran dibuka mulai hari ini.</p>
+                                <div class="flex gap-2">
+                                    <button class="wf-btn text-xs">Lihat Detail</button>
+                                    <button class="wf-btn text-xs">Daftar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-6">
+                    <div class="flex gap-1">
+                        <button class="wf-page-item text-xs">&laquo;</button>
+                        <button class="wf-page-item text-xs active">1</button>
+                        <button class="wf-page-item text-xs">2</button>
+                        <button class="wf-page-item text-xs">3</button>
+                        <button class="wf-page-item text-xs">&raquo;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: NOTIFIKASI
+                 ===================================================== -->
+            <section id="page-notifikasi" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Notifikasi</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Pemberitahuan real-time sistem</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Tandai Semua Dibaca</button>
+                        <button class="wf-btn text-sm">Hapus Semua</button>
+                    </div>
+                </div>
+
+                <!-- Filter -->
+                <div class="flex gap-2 mb-6">
+                    <button class="wf-btn wf-btn-primary text-xs">Semua (12)</button>
+                    <button class="wf-btn text-xs">Jadwal (5)</button>
+                    <button class="wf-btn text-xs">Ruangan (3)</button>
+                    <button class="wf-btn text-xs">Pengingat (4)</button>
+                </div>
+
+                <!-- Notification List -->
+                <div class="space-y-3">
+                    <div class="wf-card p-4 wf-bg-light border-l-4 border-black">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">⚠️</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Jadwal Berubah</div>
+                                    <span class="text-[10px] wf-placeholder-text">5 menit yang lalu</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">Jadwal "Algoritma & Pemrograman" berubah dari R.301 ke R.302</div>
+                                <div class="flex gap-2 mt-2">
+                                    <button class="text-[10px] wf-btn py-1 px-2">Lihat Perubahan</button>
+                                    <button class="text-[10px] wf-btn py-1 px-2">Tandai Dibaca</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 wf-bg-light border-l-4 border-black">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">🏠</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Ruangan Berubah</div>
+                                    <span class="text-[10px] wf-placeholder-text">15 menit yang lalu</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">Ruangan kelas B untuk mata kuliah "Basis Data" dipindahkan ke Lab. Komputer</div>
+                                <div class="flex gap-2 mt-2">
+                                    <button class="text-[10px] wf-btn py-1 px-2">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 border-l-4 border-gray-400">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">❌</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Mata Kuliah Dibatalkan</div>
+                                    <span class="text-[10px] wf-placeholder-text">1 jam yang lalu</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">Perkuliahan "Jaringan Komputer" hari ini dibatalkan karena dosen berhalangan hadir</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 border-l-4 border-gray-400">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">🔄</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Jadwal Pengganti</div>
+                                    <span class="text-[10px] wf-placeholder-text">2 jam yang lalu</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">Jadwal pengganti untuk "Pemrograman Web" di hari Jumat jam 13:00 di R.401</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 border-l-4 border-gray-400">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">⏰</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Pengingat UTS</div>
+                                    <span class="text-[10px] wf-placeholder-text">Kemarin, 18:00</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">UTS Semester Ganjil akan dimulai 3 hari lagi. Pastikan Anda telah mempersiapkan diri.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card p-4 border-l-4 border-gray-400">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 wf-border wf-bg-white flex items-center justify-center text-lg shrink-0">⏰</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-semibold text-sm">Pengingat UAS</div>
+                                    <span class="text-[10px] wf-placeholder-text">2 hari yang lalu</span>
+                                </div>
+                                <div class="text-xs wf-placeholder-text mt-1">Jadwal UAS telah dirilis. Silakan cek jadwal ujian Anda di menu Jadwal UTS/UAS.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-6">
+                    <div class="flex gap-1">
+                        <button class="wf-page-item text-xs">&laquo;</button>
+                        <button class="wf-page-item text-xs active">1</button>
+                        <button class="wf-page-item text-xs">2</button>
+                        <button class="wf-page-item text-xs">&raquo;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: LAPORAN
+                 ===================================================== -->
+            <section id="page-laporan" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Laporan & Analitik</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Dashboard analitik penggunaan akademik</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select class="wf-input text-sm"><option>Semester Ganjil 2025/2026</option></select>
+                        <button class="wf-btn text-sm">Export PDF</button>
+                        <button class="wf-btn text-sm">Export Excel</button>
+                    </div>
+                </div>
+
+                <!-- Chart Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Ruangan Paling Sering Digunakan -->
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Ruangan Paling Sering Digunakan</h2></div>
+                        <div class="p-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">Lab. Jaringan (Gd. C)</span><span>92%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 92%">142 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 301 (Gd. A)</span><span>85%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 85%">130 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 401 (Gd. A)</span><span>78%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 78%">120 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">Lab. Komputer (Gd. C)</span><span>72%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 72%">110 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 205 (Gd. B)</span><span>65%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 65%">100 jam/minggu</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ruangan Paling Jarang Digunakan -->
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Ruangan Paling Jarang Digunakan</h2></div>
+                        <div class="p-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 102 (Gd. B)</span><span>15%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 15%">23 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 501 (Gd. A)</span><span>22%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 22%">34 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 305 (Gd. A)</span><span>28%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 28%">43 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">Auditorium Kecil</span><span>35%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 35%">54 jam/minggu</div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1"><span class="font-semibold">R. 202 (Gd. B)</span><span>40%</span></div>
+                                    <div class="h-6 wf-bg-light wf-border-thin"><div class="h-full bg-black flex items-center justify-end px-2 text-[10px] text-white" style="width: 40%">62 jam/minggu</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hari Tersibuk -->
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Hari Tersibuk</h2></div>
+                        <div class="p-4">
+                            <div class="wf-chart h-48 flex items-end justify-around px-4 pb-6 pt-4">
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 85%"></div>
+                                    <span class="text-[10px] font-bold">Sen</span>
+                                    <span class="text-[10px] wf-placeholder-text">85%</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 92%"></div>
+                                    <span class="text-[10px] font-bold">Sel</span>
+                                    <span class="text-[10px] wf-placeholder-text">92%</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 78%"></div>
+                                    <span class="text-[10px] font-bold">Rab</span>
+                                    <span class="text-[10px] wf-placeholder-text">78%</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 88%"></div>
+                                    <span class="text-[10px] font-bold">Kam</span>
+                                    <span class="text-[10px] wf-placeholder-text">88%</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 70%"></div>
+                                    <span class="text-[10px] font-bold">Jum</span>
+                                    <span class="text-[10px] wf-placeholder-text">70%</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-10" style="height: 25%"></div>
+                                    <span class="text-[10px] font-bold">Sab</span>
+                                    <span class="text-[10px] wf-placeholder-text">25%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jam Kuliah Tersibuk -->
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Jam Kuliah Tersibuk</h2></div>
+                        <div class="p-4">
+                            <div class="wf-chart h-48 flex items-end justify-around px-4 pb-6 pt-4">
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 90%"></div>
+                                    <span class="text-[10px] font-bold">08:00</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 95%"></div>
+                                    <span class="text-[10px] font-bold">10:00</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 60%"></div>
+                                    <span class="text-[10px] font-bold">12:00</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 85%"></div>
+                                    <span class="text-[10px] font-bold">13:00</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 75%"></div>
+                                    <span class="text-[10px] font-bold">15:00</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 flex-1">
+                                    <div class="wf-chart-bar w-8" style="height: 40%"></div>
+                                    <span class="text-[10px] font-bold">17:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Reports -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Beban Mengajar Dosen</h2></div>
+                        <div class="p-4 space-y-3">
+                            <div class="flex items-center gap-2 text-xs"><span class="w-24 truncate">Dr. Andi W.</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 90%"></div></div><span>18 sks</span></div>
+                            <div class="flex items-center gap-2 text-xs"><span class="w-24 truncate">Prof. Siti A.</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 80%"></div></div><span>16 sks</span></div>
+                            <div class="flex items-center gap-2 text-xs"><span class="w-24 truncate">Dr. Rudi H.</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 75%"></div></div><span>15 sks</span></div>
+                            <div class="flex items-center gap-2 text-xs"><span class="w-24 truncate">Dr. Budi S.</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 70%"></div></div><span>14 sks</span></div>
+                            <div class="flex items-center gap-2 text-xs"><span class="w-24 truncate">Prof. Dini A.</span><div class="flex-1 h-4 wf-bg-light wf-border-thin"><div class="h-full bg-black" style="width: 65%"></div></div><span>13 sks</span></div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Tingkat Penggunaan Gedung</h2></div>
+                        <div class="p-4 space-y-3">
+                            <div class="wf-border-thin p-2">
+                                <div class="flex justify-between text-xs mb-1"><span>Gedung A</span><span>85%</span></div>
+                                <div class="h-3 wf-bg-light"><div class="h-full bg-black" style="width: 85%"></div></div>
+                            </div>
+                            <div class="wf-border-thin p-2">
+                                <div class="flex justify-between text-xs mb-1"><span>Gedung B</span><span>72%</span></div>
+                                <div class="h-3 wf-bg-light"><div class="h-full bg-black" style="width: 72%"></div></div>
+                            </div>
+                            <div class="wf-border-thin p-2">
+                                <div class="flex justify-between text-xs mb-1"><span>Gedung C</span><span>60%</span></div>
+                                <div class="h-3 wf-bg-light"><div class="h-full bg-black" style="width: 60%"></div></div>
+                            </div>
+                            <div class="wf-border-thin p-2">
+                                <div class="flex justify-between text-xs mb-1"><span>Laboratorium</span><span>90%</span></div>
+                                <div class="h-3 wf-bg-light"><div class="h-full bg-black" style="width: 90%"></div></div>
+                            </div>
+                            <div class="wf-border-thin p-2">
+                                <div class="flex justify-between text-xs mb-1"><span>Auditorium</span><span>35%</span></div>
+                                <div class="h-3 wf-bg-light"><div class="h-full bg-black" style="width: 35%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-card">
+                        <div class="p-4 wf-border-b"><h2 class="font-bold">Statistik Perubahan Jadwal</h2></div>
+                        <div class="p-4">
+                            <div class="wf-chart h-40 flex items-end justify-around px-2 pb-4 pt-2">
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 30%"></div>
+                                    <span class="text-[9px]">Jul</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 45%"></div>
+                                    <span class="text-[9px]">Agu</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 60%"></div>
+                                    <span class="text-[9px]">Sep</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 25%"></div>
+                                    <span class="text-[9px]">Okt</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 50%"></div>
+                                    <span class="text-[9px]">Nov</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 flex-1">
+                                    <div class="wf-chart-bar w-6" style="height: 35%"></div>
+                                    <span class="text-[9px]">Des</span>
+                                </div>
+                            </div>
+                            <div class="text-center text-xs wf-placeholder-text mt-2">Total Perubahan: 45 kali/semester</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: PROFIL
+                 ===================================================== -->
+            <section id="page-profil" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Profil Pengguna</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Kelola informasi profil Anda</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="wf-btn text-sm">Ubah Password</button>
+                        <button class="wf-btn wf-btn-primary text-sm">Simpan Perubahan</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Profile Card -->
+                    <div class="wf-card p-6">
+                        <div class="flex flex-col items-center">
+                            <div class="w-32 h-32 wf-border wf-img-placeholder mb-4"></div>
+                            <div class="text-lg font-bold text-center">Dr. Budi Santoso, M.Kom</div>
+                            <div class="text-sm wf-placeholder-text text-center">NIDN: 0012345678</div>
+                            <div class="mt-4 w-full">
+                                <div class="wf-border-thin p-3 mb-2">
+                                    <div class="text-[10px] wf-placeholder-text">Role</div>
+                                    <div class="text-sm font-semibold">Super Admin</div>
+                                </div>
+                                <div class="wf-border-thin p-3 mb-2">
+                                    <div class="text-[10px] wf-placeholder-text">Fakultas</div>
+                                    <div class="text-sm font-semibold">Teknik Elektro & Informatika</div>
+                                </div>
+                                <div class="wf-border-thin p-3 mb-2">
+                                    <div class="text-[10px] wf-placeholder-text">Program Studi</div>
+                                    <div class="text-sm font-semibold">Informatika</div>
+                                </div>
+                                <div class="wf-border-thin p-3">
+                                    <div class="text-[10px] wf-placeholder-text">Status</div>
+                                    <div class="text-sm font-semibold">Aktif</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Form -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Informasi Pribadi</h2></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Nama Lengkap</label>
+                                    <input type="text" value="Dr. Budi Santoso, M.Kom" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">NIDN/NIP</label>
+                                    <input type="text" value="0012345678" class="wf-input w-full text-sm" disabled>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Email</label>
+                                    <input type="email" value="budi.santoso@kampus.ac.id" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">No. Telepon</label>
+                                    <input type="text" value="081234567890" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Tempat, Tanggal Lahir</label>
+                                    <input type="text" value="Jakarta, 15 Januari 1980" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jenis Kelamin</label>
+                                    <select class="wf-input w-full text-sm"><option>Laki-laki</option><option>Perempuan</option></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Informasi Akademik</h2></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Fakultas</label>
+                                    <select class="wf-input w-full text-sm"><option>Teknik Elektro & Informatika</option></select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Program Studi</label>
+                                    <select class="wf-input w-full text-sm"><option>Informatika</option></select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jabatan Fungsional</label>
+                                    <select class="wf-input w-full text-sm"><option>Lektor Kepala</option></select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Pendidikan Tertinggi</label>
+                                    <input type="text" value="S3 - Ilmu Komputer" class="wf-input w-full text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Alamat</h2></div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Alamat Lengkap</label>
+                                    <textarea class="wf-input w-full text-sm h-20">Jl. Pendidikan No. 123, Kota Bandung</textarea>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="text-xs font-semibold block mb-1">Kota</label>
+                                        <input type="text" value="Bandung" class="wf-input w-full text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-semibold block mb-1">Provinsi</label>
+                                        <input type="text" value="Jawa Barat" class="wf-input w-full text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-semibold block mb-1">Kode Pos</label>
+                                        <input type="text" value="40123" class="wf-input w-full text-sm">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 PAGE: PENGATURAN
+                 ===================================================== -->
+            <section id="page-pengaturan" class="page-section">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold">Pengaturan Sistem</h1>
+                        <p class="text-sm wf-placeholder-text mt-1">Konfigurasi aplikasi dan preferensi</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Sidebar Tabs -->
+                    <div class="space-y-2">
+                        <div class="wf-card p-3 wf-bg-light cursor-pointer wf-border-l-4 border-black">
+                            <div class="font-semibold text-sm">Umum</div>
+                            <div class="text-[10px] wf-placeholder-text">Informasi kampus dan semester</div>
+                        </div>
+                        <div class="wf-card p-3 cursor-pointer hover:bg-gray-50">
+                            <div class="font-semibold text-sm">Notifikasi</div>
+                            <div class="text-[10px] wf-placeholder-text">Pengaturan notifikasi email & push</div>
+                        </div>
+                        <div class="wf-card p-3 cursor-pointer hover:bg-gray-50">
+                            <div class="font-semibold text-sm">Jadwal</div>
+                            <div class="text-[10px] wf-placeholder-text">Jam kuliah dan hari aktif</div>
+                        </div>
+                        <div class="wf-card p-3 cursor-pointer hover:bg-gray-50">
+                            <div class="font-semibold text-sm">Ruangan</div>
+                            <div class="text-[10px] wf-placeholder-text">Default gedung dan fasilitas</div>
+                        </div>
+                        <div class="wf-card p-3 cursor-pointer hover:bg-gray-50">
+                            <div class="font-semibold text-sm">Keamanan</div>
+                            <div class="text-[10px] wf-placeholder-text">Password dan autentikasi</div>
+                        </div>
+                        <div class="wf-card p-3 cursor-pointer hover:bg-gray-50">
+                            <div class="font-semibold text-sm">Backup & Restore</div>
+                            <div class="text-[10px] wf-placeholder-text">Backup data dan restore</div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Informasi Kampus</h2></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Nama Kampus</label>
+                                    <input type="text" value="Universitas Teknologi Indonesia" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Tahun Ajaran Aktif</label>
+                                    <input type="text" value="2025/2026" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Semester Aktif</label>
+                                    <select class="wf-input w-full text-sm"><option>Ganjil</option><option>Genap</option></select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Tanggal Mulai Semester</label>
+                                    <input type="date" value="2026-07-07" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Tanggal Akhir Semester</label>
+                                    <input type="date" value="2026-12-18" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Zona Waktu</label>
+                                    <select class="wf-input w-full text-sm"><option>WIB (Asia/Jakarta)</option></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Pengaturan Notifikasi</h2></div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 wf-border-thin">
+                                    <div>
+                                        <div class="text-sm font-semibold">Notifikasi Perubahan Jadwal</div>
+                                        <div class="text-xs wf-placeholder-text">Kirim email saat jadwal berubah</div>
+                                    </div>
+                                    <div class="w-12 h-6 wf-border bg-black relative cursor-pointer">
+                                        <div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white border border-black"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 wf-border-thin">
+                                    <div>
+                                        <div class="text-sm font-semibold">Notifikasi Perubahan Ruangan</div>
+                                        <div class="text-xs wf-placeholder-text">Kirim email saat ruangan berubah</div>
+                                    </div>
+                                    <div class="w-12 h-6 wf-border bg-black relative cursor-pointer">
+                                        <div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white border border-black"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 wf-border-thin">
+                                    <div>
+                                        <div class="text-sm font-semibold">Pengingat UTS/UAS</div>
+                                        <div class="text-xs wf-placeholder-text">Kirim pengingat 3 hari sebelum ujian</div>
+                                    </div>
+                                    <div class="w-12 h-6 wf-border bg-black relative cursor-pointer">
+                                        <div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white border border-black"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 wf-border-thin">
+                                    <div>
+                                        <div class="text-sm font-semibold">Notifikasi Push Browser</div>
+                                        <div class="text-xs wf-placeholder-text">Aktifkan notifikasi real-time di browser</div>
+                                    </div>
+                                    <div class="w-12 h-6 wf-border bg-white relative cursor-pointer">
+                                        <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white border border-black"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wf-card p-6">
+                            <div class="wf-border-b pb-3 mb-4"><h2 class="font-bold">Pengaturan Jam Kuliah</h2></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jam Mulai Sesi Pagi</label>
+                                    <input type="time" value="08:00" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jam Selesai Sesi Pagi</label>
+                                    <input type="time" value="12:00" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jam Mulai Sesi Siang</label>
+                                    <input type="time" value="13:00" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Jam Selesai Sesi Siang</label>
+                                    <input type="time" value="17:00" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Durasi Per Sesi (menit)</label>
+                                    <input type="number" value="120" class="wf-input w-full text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-semibold block mb-1">Durasi Istirahat (menit)</label>
+                                    <input type="number" value="60" class="wf-input w-full text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 justify-end">
+                            <button class="wf-btn text-sm">Reset Default</button>
+                            <button class="wf-btn wf-btn-primary text-sm">Simpan Pengaturan</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- =====================================================
+     MODALS
+     ===================================================== -->
+
+<!-- Modal: Tambah Jadwal (Form) -->
+<div id="modal-form-jadwal" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-form-jadwal')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Tambah Jadwal Perkuliahan</h2>
+            <button onclick="closeModal('modal-form-jadwal')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div class="p-3 wf-border-thin wf-bg-light border-l-4 border-black">
+                <div class="text-xs font-semibold">⚠️ Deteksi Bentrok Jadwal Aktif</div>
+                <div class="text-[10px] wf-placeholder-text">Sistem akan otomatis memeriksa konflik jadwal</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Mata Kuliah *</label><select class="wf-input w-full text-sm"><option>Pilih Mata Kuliah...</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Dosen Pengampu *</label><select class="wf-input w-full text-sm"><option>Pilih Dosen...</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Hari *</label><select class="wf-input w-full text-sm"><option>Senin</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Jam Mulai *</label><input type="time" class="wf-input w-full text-sm"></div>
+                <div><label class="text-xs font-semibold block mb-1">Jam Selesai *</label><input type="time" class="wf-input w-full text-sm"></div>
+                <div><label class="text-xs font-semibold block mb-1">Ruangan *</label><select class="wf-input w-full text-sm"><option>Pilih Ruangan...</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Kelas *</label><select class="wf-input w-full text-sm"><option>A</option><option>B</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Semester *</label><select class="wf-input w-full text-sm"><option>1</option><option>3</option></select></div>
+            </div>
+            <div>
+                <label class="text-xs font-semibold block mb-1">Keterangan</label>
+                <textarea class="wf-input w-full text-sm h-20" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+            </div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-form-jadwal')">Batal</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-form-jadwal'); showToast('Jadwal berhasil ditambahkan!')">Simpan Jadwal</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Detail Jadwal -->
+<div id="modal-detail-jadwal" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-detail-jadwal')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Detail Jadwal</h2>
+            <button onclick="closeModal('modal-detail-jadwal')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4">
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">Mata Kuliah</div><div class="font-semibold text-sm">Algoritma & Pemrograman</div></div>
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">Dosen</div><div class="font-semibold text-sm">Dr. Andi Wijaya</div></div>
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">Hari & Jam</div><div class="font-semibold text-sm">Senin, 08:00 - 10:00</div></div>
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">Ruangan</div><div class="font-semibold text-sm">R. 301 • Gedung A</div></div>
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">Kelas</div><div class="font-semibold text-sm">A, B</div></div>
+                <div class="wf-border-thin p-3"><div class="text-[10px] wf-placeholder-text">SKS</div><div class="font-semibold text-sm">3 SKS</div></div>
+            </div>
+            <div class="wf-border-thin p-3 mb-4">
+                <div class="text-[10px] wf-placeholder-text mb-1">Status</div>
+                <span class="wf-border px-2 py-1 text-xs">Aktif</span>
+            </div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-detail-jadwal')">Tutup</button>
+            <button class="wf-btn text-sm">Edit</button>
+            <button class="wf-btn wf-btn-danger text-sm">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Tambah Event Kalender -->
+<div id="modal-event" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-event')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Tambah Event Kalender</h2>
+            <button onclick="closeModal('modal-event')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div><label class="text-xs font-semibold block mb-1">Nama Event *</label><input type="text" class="wf-input w-full text-sm" placeholder="Contoh: UTS Semester Ganjil"></div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Tanggal Mulai *</label><input type="date" class="wf-input w-full text-sm"></div>
+                <div><label class="text-xs font-semibold block mb-1">Tanggal Selesai</label><input type="date" class="wf-input w-full text-sm"></div>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1">Tipe Event *</label>
+                <div class="flex flex-wrap gap-2">
+                    <button class="wf-btn text-xs">Awal Semester</button>
+                    <button class="wf-btn text-xs">Akhir Semester</button>
+                    <button class="wf-btn text-xs">UTS</button>
+                    <button class="wf-btn text-xs">UAS</button>
+                    <button class="wf-btn text-xs">Wisuda</button>
+                    <button class="wf-btn text-xs">Libur</button>
+                </div>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1">Keterangan</label><textarea class="wf-input w-full text-sm h-20"></textarea></div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-event')">Batal</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-event'); showToast('Event berhasil ditambahkan!')">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Tambah Ruangan -->
+<div id="modal-ruangan" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-ruangan')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Tambah Ruangan</h2>
+            <button onclick="closeModal('modal-ruangan')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Nama Ruangan *</label><input type="text" class="wf-input w-full text-sm" placeholder="Contoh: R. 301"></div>
+                <div><label class="text-xs font-semibold block mb-1">Gedung *</label><select class="wf-input w-full text-sm"><option>Gedung A</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Lantai</label><input type="number" class="wf-input w-full text-sm" value="3"></div>
+                <div><label class="text-xs font-semibold block mb-1">Kapasitas *</label><input type="number" class="wf-input w-full text-sm" value="40"></div>
+                <div><label class="text-xs font-semibold block mb-1">Tipe Ruangan</label><select class="wf-input w-full text-sm"><option>Kelas</option><option>Laboratorium</option><option>Auditorium</option></select></div>
+            </div>
+            <div>
+                <label class="text-xs font-semibold block mb-2">Fasilitas</label>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">AC</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Proyektor</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Smart TV</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Komputer</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Internet</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Laboratorium</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Whiteboard</span></label>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-ruangan')">Batal</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-ruangan'); showToast('Ruangan berhasil ditambahkan!')">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Tambah Mata Kuliah -->
+<div id="modal-matkul" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-matkul')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Tambah Mata Kuliah</h2>
+            <button onclick="closeModal('modal-matkul')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Kode MK *</label><input type="text" class="wf-input w-full text-sm" placeholder="IF101"></div>
+                <div><label class="text-xs font-semibold block mb-1">Nama Mata Kuliah *</label><input type="text" class="wf-input w-full text-sm" placeholder="Algoritma & Pemrograman"></div>
+                <div><label class="text-xs font-semibold block mb-1">SKS *</label><input type="number" class="wf-input w-full text-sm" value="3"></div>
+                <div><label class="text-xs font-semibold block mb-1">Semester *</label><select class="wf-input w-full text-sm"><option>1</option><option>3</option><option>5</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Prodi *</label><select class="wf-input w-full text-sm"><option>Informatika</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Dosen Pengampu</label><select class="wf-input w-full text-sm"><option>Dr. Andi Wijaya</option></select></div>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1">Deskripsi</label><textarea class="wf-input w-full text-sm h-20"></textarea></div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-matkul')">Batal</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-matkul'); showToast('Mata kuliah berhasil ditambahkan!')">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Buat Pengumuman -->
+<div id="modal-pengumuman" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-pengumuman')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Buat Pengumuman Baru</h2>
+            <button onclick="closeModal('modal-pengumuman')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div><label class="text-xs font-semibold block mb-1">Judul *</label><input type="text" class="wf-input w-full text-sm" placeholder="Judul pengumuman..."></div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Kategori *</label><select class="wf-input w-full text-sm"><option>Perubahan Jadwal</option><option>Perubahan Ruangan</option><option>Libur</option><option>Agenda</option><option>Akademik</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Prioritas</label><select class="wf-input w-full text-sm"><option>Normal</option><option>Penting</option><option>Mendesak</option></select></div>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1">Isi Pengumuman *</label><textarea class="wf-input w-full text-sm h-32" placeholder="Tulis isi pengumuman..."></textarea></div>
+            <div>
+                <label class="text-xs font-semibold block mb-2">Tampilkan Untuk</label>
+                <div class="flex flex-wrap gap-2">
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Mahasiswa</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Dosen</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Admin</span></label>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-pengumuman')">Batal</button>
+            <button class="wf-btn text-sm">Simpan Draft</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-pengumuman'); showToast('Pengumuman berhasil dipublikasikan!')">Publikasikan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Filter Lanjutan -->
+<div id="modal-filter" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-filter')">
+    <div class="wf-modal">
+        <div class="p-4 wf-border-b flex justify-between items-center">
+            <h2 class="font-bold">Filter Lanjutan</h2>
+            <button onclick="closeModal('modal-filter')" class="text-xl">&times;</button>
+        </div>
+        <div class="p-4 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-semibold block mb-1">Fakultas</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Program Studi</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Semester</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Kelas</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Mata Kuliah</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Dosen</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Hari</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Jam</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Gedung</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+                <div><label class="text-xs font-semibold block mb-1">Ruangan</label><select class="wf-input w-full text-sm"><option>Semua</option></select></div>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1">Status</label>
+                <div class="flex gap-2">
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" checked class="w-4 h-4"> <span class="text-xs">Aktif</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Nonaktif</span></label>
+                    <label class="flex items-center gap-2 p-2 wf-border-thin cursor-pointer"><input type="checkbox" class="w-4 h-4"> <span class="text-xs">Dipesan</span></label>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 wf-border-t flex justify-end gap-2">
+            <button class="wf-btn text-sm" onclick="closeModal('modal-filter')">Reset</button>
+            <button class="wf-btn wf-btn-primary text-sm" onclick="closeModal('modal-filter')">Terapkan Filter</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Loading State -->
+<div id="modal-loading" class="wf-modal-overlay" onclick="if(event.target===this)closeModal('modal-loading')">
+    <div class="wf-modal" style="max-width: 400px;">
+        <div class="p-8 text-center">
+            <div class="w-16 h-16 wf-border-2 border-black mx-auto mb-4 wf-skeleton rounded-full"></div>
+            <div class="h-4 w-48 mx-auto wf-skeleton mb-2"></div>
+            <div class="h-3 w-32 mx-auto wf-skeleton"></div>
+            <div class="mt-6 text-xs wf-placeholder-text">Memuat data...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast/Popup Notification -->
+<div id="toast" class="wf-toast">
+    <div class="flex items-start gap-3">
+        <div class="w-8 h-8 wf-border flex items-center justify-center shrink-0 text-lg">ℹ️</div>
+        <div>
+            <div class="font-semibold text-sm" id="toastTitle">Notifikasi</div>
+            <div class="text-xs wf-placeholder-text mt-1" id="toastMessage">Pesan notifikasi</div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+// Navigation
+function navigateTo(pageId) {
+    // Hide all pages
+    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+    // Show target page
+    document.getElementById('page-' + pageId).classList.add('active');
+
+    // Update sidebar active state
+    document.querySelectorAll('.wf-sidebar-item').forEach(item => {
+        item.classList.remove('active');
+        if(item.dataset.page === pageId) item.classList.add('active');
+    });
+
+    // Update breadcrumb
+    const titles = {
+        'dashboard': 'Dashboard',
+        'jadwal': 'Jadwal Perkuliahan',
+        'kalender': 'Kalender Akademik',
+        'utsuas': 'Jadwal UTS/UAS',
+        'jadwaldosen': 'Jadwal Dosen',
+        'jadwalmahasiswa': 'Jadwal Mahasiswa',
+        'matkul': 'Manajemen Mata Kuliah',
+        'ruangan': 'Manajemen Ruangan',
+        'statusruangan': 'Status Ruangan',
+        'pengumuman': 'Pengumuman',
+        'notifikasi': 'Notifikasi',
+        'laporan': 'Laporan',
+        'profil': 'Profil',
+        'pengaturan': 'Pengaturan'
+    };
+    document.getElementById('breadcrumbCurrent').textContent = titles[pageId] || pageId;
+
+    // Close mobile menu
+    document.getElementById('mobileMenu').classList.remove('open');
+
+    // Scroll to top
+    document.querySelector('main').scrollTop = 0;
+}
+
+// Mobile menu
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Modal functions
+function showModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+}
+
+// Toast
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMessage').textContent = message;
+    toast.classList.add('active');
+    setTimeout(() => toast.classList.remove('active'), 3000);
+}
+
+// Populate mobile nav from desktop nav
+(function() {
+    const desktopNav = document.getElementById('desktopNav').innerHTML;
+    document.getElementById('mobileNav').innerHTML = desktopNav;
+})();
+
+// Show welcome toast on load
+window.addEventListener('load', function() {
+    setTimeout(() => showToast('Selamat datang di Smart Academic Scheduling Wireframe'), 500);
+});
+</script>
+
+</body>
+</html>
