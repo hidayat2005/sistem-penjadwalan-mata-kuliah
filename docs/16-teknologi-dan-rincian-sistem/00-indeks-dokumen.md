@@ -39,7 +39,8 @@ Dokumen ini menjawab pertanyaan:
 | 3 | [03-rincian-database.md](03-rincian-database.md) | Skema database lengkap: 28 migrasi, seluruh tabel, kolom, tipe data, foreign key, dan relasi antar entitas |
 | 4 | [04-modul-dan-fitur.md](04-modul-dan-fitur.md) | Rincian setiap modul fungsional: master data, penjadwalan, kalender, pengumuman, notifikasi, pelaporan, pengaturan — termasuk daftar route dan kontroler |
 | 5 | [05-algoritma-greedy.md](05-algoritma-greedy.md) | Algoritma Greedy: deteksi konflik, generasi kandidat, formula penilaian (skoring), pemilihan top-3, penerapan rekomendasi, dan versi jadwal |
-| 6 | [06-autentikasi-dan-otorisasi.md](06-autentikasi-dan-otorisasi.md) | Autentikasi (Laravel Breeze), RBAC (Spatie Permission), 3 peran, ±53 izin, middleware, dan audit trail |
+| 6 | [05a-landasan-teori-greedy.md](../../18-landasan-teori-algoritma-greedy.md) | Landasan teori algoritma Greedy: definisi, properti greedy, MRV, fungsi tujuan berbobot, pembuktian dan batasan, pemetaan teori-ke-implementasi, kompleksitas, serta verifikasi empiris |
+| 7 | [06-autentikasi-dan-otorisasi.md](06-autentikasi-dan-otorisasi.md) | Autentikasi (Laravel Breeze), RBAC (Spatie Permission), 3 peran, ±53 izin, middleware, dan audit trail |
 | 7 | [07-antarmuka-dan-pengujian.md](07-antarmuka-dan-pengujian.md) | Sistem desain UI (Tailwind CSS, Alpine.js, Chart.js), layout, komponen Blade, dan strategi pengujian (PHPUnit) |
 | 8 | [08-penyusunan-jadwal-otomatis.md](08-penyusunan-jadwal-otomatis.md) | Fitur penyusunan jadwal otomatis satu semester: aturan G6, alur preview lalu persetujuan admin, tabel `auto_schedule_*`, route, dan hasil pengujian |
 
